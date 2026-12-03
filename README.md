@@ -27,13 +27,15 @@ o descarga el ZIP. Después:
 | | |
 |---|---|
 | **Personaje** | dibujo SVG que parpadea, respira, habla y duerme; frases propias |
+| **Caras** | partes del dibujo que se ven sólo feliz, arrastrada, concentrada o dormida |
 | **Sueño** | se duerme tras 10 minutos sin actividad (2 de noche); la despiertas tocándola |
 | **Pomodoro** | 25 minutos con cuenta en el título de la pestaña; sobrevive a recargar |
 | **Flotar** | ventanita encima de todo (Chrome, Edge y Firefox recientes) |
 | **Control** | silencio, cuánto habla sola, posición recordada, teclado, menos movimiento si tu sistema lo pide |
 
 Las funciones nuevas se agregan como archivos en `funciones/`. Ideas con su receta en
-[`taller/recetas/`](taller/recetas/).
+[`taller/recetas/`](taller/recetas/). La ficha de tu mascota va en
+[`MI-MASCOTA.md`](MI-MASCOTA.md).
 
 ## Para tu asistente de IA
 
@@ -42,14 +44,19 @@ dentro de tu editor lo leen solos; si usas un chat, pégaselo al empezar.
 
 ## Pruebas
 
+**Sin instalar nada:** abre `pruebas.html` con doble clic. Corre las pruebas de
+`pruebas/` y dice en verde lo que se cumple y en rojo qué esperaba y qué obtuvo. Nunca da
+verde sin haber probado algo.
+
 Si tienes Node.js:
 
 ```bash
 node --test
 ```
 
-Revisan la lógica (tiempo del pomodoro, cuándo dormir), que tu personaje esté completo y
-que cada función esté cargada en `index.html`.
+Corre las mismas pruebas de `pruebas.html` y además revisa la lógica (tiempo del
+pomodoro, cuándo dormir), que tu personaje esté completo y que cada archivo esté cargado
+donde debe.
 
 ## Licencia
 

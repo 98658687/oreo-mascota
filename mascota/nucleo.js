@@ -95,6 +95,38 @@
 
   const CATEGORIAS_FRASES = ["saludo", "toque", "ocio", "dormir", "despertar", "pomodoroInicio", "pomodoroFin"];
 
+  // ── Expresiones ───────────────────────────────────────────────────────────
+  // Una parte del dibujo con class="si-feliz" se ve sólo cuando la mascota está
+  // feliz; con class="no-feliz" se esconde en ese momento. mascota.css hace el
+  // cambio en vivo; mostrarEstado() lo hace en las copias quietas (el ícono de
+  // la pestaña y las vistas de diagnostico.html), que no tienen ese CSS.
+
+  const ESTADOS_DIBUJO = ["feliz", "dormida", "concentrada", "arrastrada"];
+
+  function estadosDelDibujo(svg) {
+    const usados = new Set();
+    const desconocidos = [];
+    if (typeof svg !== "string") return { usados: [], desconocidos };
+    for (const m of svg.matchAll(/class\s*=\s*["']([^"']*)["']/gi)) {
+      for (const clase of m[1].split(/\s+/)) {
+        const r = /^(si|no)-(.+)$/.exec(clase);
+        if (!r) continue;
+        if (ESTADOS_DIBUJO.includes(r[2])) usados.add(r[2]);
+        else if (!desconocidos.includes(clase)) desconocidos.push(clase);
+      }
+    }
+    return { usados: ESTADOS_DIBUJO.filter((e) => usados.has(e)), desconocidos };
+  }
+
+  // Deja en el SVG sólo lo que se ve en ese estado (null = normal). Necesita un
+  // elemento de navegador: en Node no se usa.
+  function mostrarEstado(svg, estado) {
+    for (const e of ESTADOS_DIBUJO) {
+      svg.querySelectorAll(e === estado ? `.no-${e}` : `.si-${e}`).forEach((n) => n.remove());
+    }
+    return svg;
+  }
+
   function tieneClase(svg, clase) {
     return new RegExp(`class\\s*=\\s*["'][^"']*\\b${clase}\\b(?!-)`, "i").test(svg);
   }
@@ -130,6 +162,9 @@
       if (/<script/i.test(svg) || /\son[a-z]+\s*=/i.test(svg)) {
         avisos.push("El SVG trae código (<script> o atributos on...): se quita al dibujarlo.");
       }
+      for (const clase of estadosDelDibujo(svg).desconocidos) {
+        avisos.push(`class="${clase}" no es un estado: esa parte nunca se va a ver. Los estados son ${ESTADOS_DIBUJO.join(", ")}.`);
+      }
     } else if (!dibujo.imagenes || typeof dibujo.imagenes.normal !== "string" || !dibujo.imagenes.normal) {
       errores.push("dibujo.imagenes necesita al menos la imagen \"normal\".");
     }
@@ -162,6 +197,9 @@
 
   return {
     prepararSvg,
+    ESTADOS_DIBUJO,
+    estadosDelDibujo,
+    mostrarEstado,
     crearPomodoro,
     restanteMs,
     pomodoroTerminado,

@@ -1,6 +1,6 @@
 # Antes de llegar al taller
 
-Son unos 15 minutos y se hacen **en casa**: el taller dura 2 horas y no queremos gastarlas
+Son unos 15 minutos y se hacen **en casa**: el taller dura 3 horas y no queremos gastarlas
 instalando. Al final de esta página hay una comprobación: si sale bien, estás listo.
 
 ## Lo que necesitas
@@ -70,7 +70,8 @@ o botón **Code → Download ZIP** y descomprímelo.
 3. Abre **`diagnostico.html`** con doble clic. Mira que **"Tu personaje"** salga ✅. La fila **"¿Es tu
    personaje?"** sale ⚠️ porque todavía es Brote: es normal, eso lo haces en el taller.
 4. Copia el **resumen** del final de esa página: si algo sale ❌, tráelo al taller.
-5. Tu primer punto de rescate:
+5. Abre **`pruebas.html`** con doble clic: arriba debe decir ✅ y cuántas pruebas pasan.
+6. Tu primer punto de rescate:
    - **Si clonaste con git**: ya lo tienes, el clon trae la historia. Comprueba que git
      funciona con `git status`: debe decir que no hay nada para hacer commit
      (`nothing to commit, working tree clean`, o en español `nada para hacer commit, el

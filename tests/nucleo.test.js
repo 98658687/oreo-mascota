@@ -187,3 +187,47 @@ test("validarPersonaje no revienta con basura", () => {
     assert.ok(N.validarPersonaje(malo).errores.length > 0);
   }
 });
+
+// ── Expresiones: partes del dibujo que dependen del estado ────────────────
+// class="si-feliz" se ve sólo feliz; class="no-feliz" se esconde feliz. Un
+// nombre mal escrito (si-fliz, si-dormido) no rompe nada: simplemente nunca se
+// ve, y por eso el diagnóstico tiene que avisarlo.
+
+test("los estados con expresión son feliz, dormida, concentrada y arrastrada", () => {
+  assert.deepEqual(N.ESTADOS_DIBUJO, ["feliz", "dormida", "concentrada", "arrastrada"]);
+});
+
+test("estadosDelDibujo dice qué estados tienen dibujo propio, en orden fijo", () => {
+  const svg = '<svg><g class="ojo no-feliz"></g><path class="si-arrastrada"/><g class="si-feliz"></g></svg>';
+  assert.deepEqual(N.estadosDelDibujo(svg), { usados: ["feliz", "arrastrada"], desconocidos: [] });
+});
+
+test("estadosDelDibujo separa los nombres que no son estados", () => {
+  const svg = `<svg><g class="si-fliz"></g><path class='boca no-dormido'/><g class="si-feliz"></g></svg>`;
+  assert.deepEqual(N.estadosDelDibujo(svg), { usados: ["feliz"], desconocidos: ["si-fliz", "no-dormido"] });
+});
+
+test("estadosDelDibujo sin expresiones o con basura devuelve listas vacías", () => {
+  for (const svg of [SVG_OK, "", undefined, 42]) {
+    assert.deepEqual(N.estadosDelDibujo(svg), { usados: [], desconocidos: [] });
+  }
+});
+
+test("validarPersonaje acepta expresiones bien escritas sin avisos", () => {
+  const p = personajeOk();
+  p.dibujo.svg = SVG_OK.replace("</svg>", '<g class="si-feliz"></g><g class="no-concentrada"></g></svg>');
+  const r = N.validarPersonaje(p);
+  assert.deepEqual(r.errores, []);
+  assert.deepEqual(r.avisos, []);
+});
+
+test("validarPersonaje avisa (sin bloquear) cada expresión con un estado que no existe", () => {
+  const p = personajeOk();
+  p.dibujo.svg = SVG_OK.replace("</svg>", '<g class="si-fliz"></g><g class="no-dormido"></g></svg>');
+  const r = N.validarPersonaje(p);
+  assert.deepEqual(r.errores, []);
+  const avisos = r.avisos.join("\n");
+  assert.match(avisos, /si-fliz/);
+  assert.match(avisos, /no-dormido/);
+  assert.match(avisos, /feliz, dormida, concentrada, arrastrada/);
+});

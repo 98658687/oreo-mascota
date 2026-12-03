@@ -18,6 +18,11 @@
     .vista { display: flex; gap: 18px; align-items: center; margin: 8px 0 4px; }
     .vista > div { width: 120px; }
     .vista svg { width: 100%; height: auto; display: block; }
+    .caras { display: flex; flex-wrap: wrap; gap: 14px; margin: 8px 0 4px; }
+    .caras figure { margin: 0; width: 96px; text-align: center; font-size: 0.9rem; }
+    .caras svg { width: 100%; height: auto; display: block; }
+    /* Dormida cierra los ojos, como la mascota en vivo (mascota.css). */
+    .caras .cara-dormida .ojo { transform-box: fill-box; transform-origin: center; transform: scaleY(0.12); }
     ul { margin: 4px 0 0; padding-left: 1.2em; }
     button { font: inherit; padding: 0.35em 0.9em; border-radius: 999px; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
     pre { white-space: pre-wrap; padding: 12px; border-radius: 10px; background: color-mix(in srgb, currentColor 8%, transparent); }
@@ -83,6 +88,7 @@
         if (PERSONAJE.dibujo && PERSONAJE.dibujo.svg) {
           const svg = Nucleo.prepararSvg(PERSONAJE.dibujo.svg, document);
           if (svg) {
+            Nucleo.mostrarEstado(svg, null); // la cara normal: sin las partes de otros estados
             const vista = document.createElement("div");
             vista.className = "vista";
             const caja = document.createElement("div");
@@ -109,6 +115,54 @@
           poner("propio", "⚠️", "El dibujo es nuevo, pero se sigue llamando Brote.", "Ponle su nombre en personaje/personaje.js.");
         else poner("propio", "✅", `${PERSONAJE.nombre} es tuyo.`, "");
       } else poner("propio", "❌", "No se cargó personaje.js.", "Arregla primero la fila de arriba.");
+
+      // 1c. Expresiones: partes del dibujo que sólo se ven en un estado ----------
+      const fCaras = fila("expresiones", "Sus caras (expresiones)");
+      if (typeof PERSONAJE === "undefined") {
+        poner("expresiones", "❌", "No se cargó personaje.js.", "Arregla primero la fila de tu personaje.");
+      } else if (!(PERSONAJE.dibujo && PERSONAJE.dibujo.svg)) {
+        const imgs = (PERSONAJE.dibujo && PERSONAJE.dibujo.imagenes) || {};
+        const extra = ["feliz", "dormida"].filter((e) => imgs[e]);
+        poner(
+          "expresiones",
+          extra.length ? "✅" : "⚠️",
+          extra.length ? `Con imágenes: tiene ${extra.join(" y ")}.` : "Con imágenes: sólo la normal.",
+          "Con imágenes hay tres caras posibles: normal, feliz y dormida (dibujo.imagenes). Con SVG hay más."
+        );
+      } else {
+        const { usados, desconocidos } = Nucleo.estadosDelDibujo(PERSONAJE.dibujo.svg);
+        const deSiempre = Nucleo.ESTADOS_DIBUJO.filter((e) => !usados.includes(e));
+        if (desconocidos.length) {
+          poner(
+            "expresiones",
+            "⚠️",
+            `Hay partes que nunca se van a ver: ${desconocidos.map((c) => `class="${c}"`).join(", ")}.`,
+            `Los estados se escriben así: ${Nucleo.ESTADOS_DIBUJO.join(", ")}. Por ejemplo si-feliz o no-dormida.`
+          );
+        } else if (!usados.length) {
+          poner("expresiones", "⚠️", "Todavía no tiene caras propias: usa las de siempre.", "En el bloque 2 del taller le dibujas las suyas (taller/GUIA.md).");
+        } else {
+          poner(
+            "expresiones",
+            "✅",
+            `Tiene cara propia para: ${usados.join(", ")}.` + (deSiempre.length ? ` Con la de siempre: ${deSiempre.join(", ")}.` : ""),
+            ""
+          );
+        }
+        const caras = document.createElement("div");
+        caras.className = "caras";
+        for (const estado of [null, ...usados]) {
+          const svg = Nucleo.prepararSvg(PERSONAJE.dibujo.svg, document);
+          if (!svg) break;
+          const figura = document.createElement("figure");
+          figura.className = "cara-" + (estado || "normal");
+          const pie = document.createElement("figcaption");
+          pie.textContent = estado || "normal";
+          figura.append(Nucleo.mostrarEstado(svg, estado), pie);
+          caras.append(figura);
+        }
+        if (caras.children.length > 1) fCaras.lastElementChild.append(caras);
+      }
 
       // 2. Dónde está abierta la página -----------------------------------------
       fila("pagina", "Cómo abriste la página");

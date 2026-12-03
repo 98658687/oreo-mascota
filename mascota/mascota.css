@@ -86,6 +86,23 @@ body {
 .mascota.esta-dormida .dibujo { animation-duration: 8s; filter: saturate(0.8) brightness(0.95); }
 .mascota.esta-dormida .mueve { animation-duration: 12s; }
 
+/* Expresiones: una parte con class="si-feliz" se ve sólo feliz; con
+   class="no-feliz" se esconde mientras está feliz. Igual con dormida,
+   concentrada (pomodoro) y arrastrada. Las reglas "no-" van después: si dos
+   estados se cruzan, esconder gana. */
+.mascota .si-feliz,
+.mascota .si-dormida,
+.mascota .si-concentrada,
+.mascota .si-arrastrada { display: none; }
+.mascota.esta-feliz .si-feliz,
+.mascota.esta-dormida .si-dormida,
+.mascota.esta-concentrada .si-concentrada,
+.mascota.esta-arrastrada .si-arrastrada { display: inline; }
+.mascota.esta-feliz .no-feliz,
+.mascota.esta-dormida .no-dormida,
+.mascota.esta-concentrada .no-concentrada,
+.mascota.esta-arrastrada .no-arrastrada { display: none; }
+
 /* Zzz al dormir */
 .mascota .zzz {
   position: absolute;

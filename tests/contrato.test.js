@@ -17,7 +17,7 @@ const listar = (dir, ext) =>
 
 // Cuántas recetas trae el taller. Si una desaparece, esta prueba lo nota
 // (una lista vacía también "pasaría" todas las demás comprobaciones).
-const RECETAS_MINIMAS = 6;
+const RECETAS_MINIMAS = 7;
 
 test("el personaje de personaje/personaje.js es válido", () => {
   const personaje = require("../personaje/personaje.js");
@@ -47,8 +47,8 @@ test("cada archivo de funciones/ está cargado en index.html, después de mascot
   }
 });
 
-test("index.html y diagnostico.html no usan módulos (fallan al abrir con doble clic)", () => {
-  for (const html of ["index.html", "diagnostico.html"]) {
+test("index.html, diagnostico.html y pruebas.html no usan módulos (fallan al abrir con doble clic)", () => {
+  for (const html of ["index.html", "diagnostico.html", "pruebas.html"]) {
     assert.doesNotMatch(leer(html), /type\s*=\s*["']module["']/i, `${html} usa type="module"`);
   }
 });
@@ -57,6 +57,7 @@ const archivosDeCodigo = () => [
   ...listar("mascota", ".js").map((f) => `mascota/${f}`),
   ...listar("funciones", ".js").map((f) => `funciones/${f}`),
   ...listar("taller/soluciones", ".js").map((f) => `taller/soluciones/${f}`),
+  ...listar("pruebas", ".js").map((f) => `pruebas/${f}`),
   "personaje/personaje.js",
 ];
 
@@ -73,10 +74,12 @@ test("nadie usa import/export de módulos", () => {
   }
 });
 
+const esPrueba = (f) => f.endsWith(".prueba.js");
+
 test("cada función y cada solución se registran con Mascota.agregarFuncion", () => {
   const todas = [
     ...listar("funciones", ".js").map((f) => `funciones/${f}`),
-    ...listar("taller/soluciones", ".js").map((f) => `taller/soluciones/${f}`),
+    ...listar("taller/soluciones", ".js").filter((f) => !esPrueba(f)).map((f) => `taller/soluciones/${f}`),
   ];
   assert.ok(todas.length > 0, "no hay funciones ni soluciones que revisar");
   for (const rel of todas) {
@@ -101,4 +104,65 @@ test("diagnostico.html valida el personaje con la misma regla que estas pruebas"
   const scripts = scriptsDe(leer("diagnostico.html"));
   assert.ok(scripts.includes("personaje/personaje.js") && scripts.includes("mascota/nucleo.js"));
   assert.match(leer("diagnostico.html"), /validarPersonaje/);
+});
+
+// ── pruebas.html: el probador que corre con doble clic ─────────────────────
+
+test("pruebas.html carga el probador primero, después el núcleo, y las pruebas al final", () => {
+  const scripts = scriptsDe(leer("pruebas.html"));
+  assert.equal(scripts[0], "pruebas/probador.js", "el probador tiene que ser el primer <script>");
+  assert.ok(scripts.includes("mascota/nucleo.js"), "pruebas.html no carga mascota/nucleo.js");
+  const primeraPrueba = scripts.findIndex((s) => esPrueba(s));
+  assert.ok(primeraPrueba > 0, "pruebas.html no carga ningún archivo .prueba.js");
+  assert.ok(scripts.slice(primeraPrueba).every(esPrueba), "después de la primera prueba sólo pueden ir pruebas");
+});
+
+test("cada archivo de pruebas/ está cargado en pruebas.html", () => {
+  const scripts = scriptsDe(leer("pruebas.html"));
+  for (const f of listar("pruebas", ".prueba.js")) {
+    assert.ok(scripts.includes(`pruebas/${f}`), `pruebas/${f} existe pero pruebas.html no lo carga: falta <script src="pruebas/${f}"></script>`);
+  }
+});
+
+test("cada función con reglas está cargada en pruebas.html, antes de las pruebas", () => {
+  const scripts = scriptsDe(leer("pruebas.html"));
+  const primeraPrueba = scripts.findIndex((s) => esPrueba(s));
+  for (const f of listar("funciones", ".js")) {
+    if (!/\breglas\s*:/.test(leer(`funciones/${f}`))) continue;
+    const i = scripts.indexOf(`funciones/${f}`);
+    assert.ok(i >= 0, `funciones/${f} tiene reglas pero pruebas.html no lo carga`);
+    assert.ok(i < primeraPrueba, `funciones/${f} se carga después de las pruebas`);
+  }
+});
+
+test("cada solución con reglas trae su prueba, y cada prueba de solución usa prueba(...)", () => {
+  for (const f of listar("taller/soluciones", ".js").filter((f) => !esPrueba(f))) {
+    if (!/\breglas\s*:/.test(leer(`taller/soluciones/${f}`))) continue;
+    const prueba = f.replace(/\.js$/, ".prueba.js");
+    assert.ok(fs.existsSync(path.join(RAIZ, "taller/soluciones", prueba)), `taller/soluciones/${f} tiene reglas y no trae ${prueba}`);
+  }
+  for (const f of [...listar("taller/soluciones", ".prueba.js").map((f) => `taller/soluciones/${f}`), ...listar("pruebas", ".prueba.js").map((f) => `pruebas/${f}`)]) {
+    assert.match(leer(f), /\bprueba\(/, `${f} no tiene ninguna prueba(...)`);
+  }
+});
+
+// ── La guía cabe en el tiempo que promete ─────────────────────────────────
+
+test("los bloques de la guía suman como mucho 3 horas, y la guía dice 3 horas", () => {
+  const guia = leer("taller/GUIA.md");
+  assert.match(guia, /\*\*Duración:\*\* 3 horas/);
+  const minutos = [...guia.matchAll(/^## .*\((\d+) min\)\s*$/gm)].map((m) => Number(m[1]));
+  const total = minutos.reduce((a, b) => a + b, 0);
+  assert.ok(minutos.length >= 6, `sólo encontré ${minutos.length} bloques con "(N min)"`);
+  assert.ok(total <= 180 && total >= 160, `los bloques suman ${total} minutos; deben quedar entre 160 y 180`);
+});
+
+test("el plan del facilitador va de 0 a 180 sin huecos ni cruces (sólo en la fuente)", (t) => {
+  const ruta = path.join(RAIZ, "privado/guia-facilitador.md");
+  if (!fs.existsSync(ruta)) return t.skip("privado/ no se publica");
+  const filas = [...fs.readFileSync(ruta, "utf8").matchAll(/^\| (\d+)–(\d+) \|/gm)].map((m) => [Number(m[1]), Number(m[2])]);
+  assert.ok(filas.length >= 6, "no encontré el plan minuto a minuto");
+  assert.equal(filas[0][0], 0);
+  for (let i = 1; i < filas.length; i++) assert.equal(filas[i][0], filas[i - 1][1], `hueco o cruce en la fila ${i + 1}`);
+  assert.equal(filas[filas.length - 1][1], 180);
 });

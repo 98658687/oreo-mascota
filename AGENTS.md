@@ -17,6 +17,10 @@ mascota/mascota.js      dibujo, arrastre, burbuja, sueño y la API window.Mascot
 mascota/mascota.css     aspecto y animaciones
 funciones/*.js          una función por archivo (pomodoro.js es el ejemplo)
 diagnostico.html        revisa el personaje y lo que puede el navegador
+pruebas.html            corre las pruebas de pruebas/ en el navegador (doble clic)
+pruebas/probador.js     el probador: prueba(), igual(), verdadero(), reglasDe()
+pruebas/*.prueba.js     una prueba por función (ejemplo.prueba.js es el ejemplo)
+MI-MASCOTA.md           la ficha de la mascota, que llena la persona
 taller/recetas/         ideas de funciones para el taller
 taller/soluciones/      respuestas de referencia del taller (mira la regla 11)
 ```
@@ -61,6 +65,17 @@ taller/soluciones/      respuestas de referencia del taller (mira la regla 11)
 11. **No leas ni copies `taller/soluciones/`** salvo que la persona te lo pida. Son las
     respuestas del taller: el ejercicio es que lo construyas tú y que ella compruebe tu
     trabajo. Si te lo pide, dile qué archivo copiaste.
+12. **Las reglas van aparte y con prueba.** La lógica pura de una función (cuentas, horas,
+    límites: nada de pantalla) va en `reglas`, y la función la recibe al iniciar:
+    `Mascota.agregarFuncion({ nombre, reglas: { ... }, iniciar(M, reglas) { ... } })`.
+    Su prueba va en `pruebas/<nombre>.prueba.js` y se carga en `pruebas.html`: la función,
+    en la parte de "lo que se prueba"; la prueba, al final.
+13. **Si la persona pide la prueba primero, entrega sólo la prueba**, y que salga roja.
+    Después, **nunca cambies una prueba para que pase**: cambia el código. Si crees que la
+    prueba está mal, dilo y pregunta.
+14. **En los archivos de pruebas, todo va dentro de cada `prueba(...)`.** Los `<script>`
+    comparten las variables sueltas: dos archivos con el mismo `const` chocan
+    ("has already been declared") y el segundo no carga.
 
 ## El personaje (`personaje/personaje.js`)
 
@@ -75,12 +90,19 @@ taller/soluciones/      respuestas de referencia del taller (mira la regla 11)
   `<script>` ni texto. Partes con clase:
   `class="ojo"` en cada ojo (obligatorio), `class="boca"` (obligatorio),
   `class="cuerpo"` (respira), `class="mueve"` (algo que se mece: cola, antena, hoja).
+- **Caras** (opcional): una parte con `class="si-feliz"` sólo se ve cuando está feliz; con
+  `class="no-feliz"` se esconde en ese momento (se suma a las otras clases:
+  `class="ojo no-feliz"`). Los estados son exactamente `feliz`, `dormida`, `concentrada`
+  y `arrastrada`; otro nombre (`si-dormido`) nunca se ve. Lo que va encima va después en
+  el SVG.
 - La última línea se queda: `if (typeof module !== "undefined") module.exports = PERSONAJE;`
 
 ## Antes de decir "listo"
 
 - Si hay Node instalado: `node --test` y que pasen todas.
-- Pide abrir `diagnostico.html`: el personaje debe salir ✅.
+- Pide abrir `diagnostico.html`: el personaje debe salir ✅. Si cambiaste reglas o
+  pruebas, también `pruebas.html`: todo verde, y tu archivo en "Archivos de pruebas
+  cargados".
 - Di qué archivos cambiaste y **exactamente qué probar** (qué botón, qué debe pasar).
 - Si algo no lo pudiste probar, dilo. "Debería funcionar" no es una prueba.
 

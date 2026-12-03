@@ -4,7 +4,8 @@
  *
  * Las funciones NO deberían necesitar tocar este archivo. Lo que ofrece:
  *
- *   Mascota.agregarFuncion({ nombre, iniciar(M) })  registra una función
+ *   Mascota.agregarFuncion({ nombre, reglas, iniciar(M, reglas) })  registra una función;
+ *       reglas (opcional): su lógica pura, la que se prueba en pruebas.html
  *   Mascota.decir(texto, { ms })                    muestra una burbuja
  *   Mascota.hablar("categoria")                     dice una frase de personaje.js
  *   Mascota.reaccionar("feliz", ms)                 animación breve
@@ -56,9 +57,16 @@
     aviso.textContent = mensajesAviso.join("\n");
     aviso.hidden = false;
   }
+  // Con doble clic (file://) Chrome esconde el detalle: el mensaje llega como
+  // "Script error." y sin archivo. Mientras un archivo se ejecuta,
+  // document.currentScript lo señala: así el aviso dice al menos cuál fue.
   window.addEventListener("error", (e) => {
-    const donde = e.filename ? ` (${e.filename.split("/").slice(-2).join("/")}:${e.lineno})` : "";
-    avisar(`Algo falló${donde}: ${e.message}`);
+    const s = document.currentScript;
+    const archivo = e.filename ? e.filename.split("/").slice(-2).join("/") + (e.lineno ? ":" + e.lineno : "") : s && s.getAttribute("src");
+    const donde = archivo ? ` (${archivo})` : "";
+    if (/^Script error\.?$/.test(e.message || "")) {
+      avisar(`Algo falló${donde}. Con doble clic el navegador no muestra el detalle aquí: míralo en la consola (F12) o pídele a tu IA que revise ese archivo.`);
+    } else avisar(`Algo falló${donde}: ${e.message}`);
   });
 
   // ── Validar el personaje antes de dibujarlo ───────────────────────────────
@@ -112,7 +120,7 @@
   const icono = document.querySelector('link[rel="icon"]');
   const svgDibujado = dibujo.querySelector("svg");
   if (icono && svgDibujado) {
-    const copia = svgDibujado.cloneNode(true);
+    const copia = N.mostrarEstado(svgDibujado.cloneNode(true), null); // sin el CSS, se verían todas las caras encimadas
     copia.setAttribute("xmlns", "http://www.w3.org/2000/svg");
     icono.href = "data:image/svg+xml," + encodeURIComponent(copia.outerHTML);
   } else if (icono && img) {
@@ -423,7 +431,7 @@
   function agregarFuncion(definicion) {
     const nombreFuncion = (definicion && definicion.nombre) || "sin nombre";
     try {
-      definicion.iniciar(Mascota);
+      definicion.iniciar(Mascota, definicion.reglas || {});
       funciones.push(nombreFuncion);
     } catch (e) {
       console.error(`[mascota] la función "${nombreFuncion}" falló al iniciar`, e);
