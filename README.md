@@ -9,11 +9,14 @@ Es HTML, CSS y JavaScript, sin instalar nada: **abre `index.html` con doble clic
 
 ## Empezar en un minuto
 
+Este repositorio es una **plantilla**. Con tu cuenta de GitHub pulsa **Use this template →
+Create a new repository**: tendrás tu propia copia, que después puedes publicar. Clónala:
+
 ```bash
-git clone <la dirección de este repositorio>
+git clone <la dirección de tu repositorio>
 ```
 
-o descarga el ZIP. Después:
+Sin cuenta de GitHub: **Code → Download ZIP**. Después:
 
 1. Abre `index.html` con doble clic: aparece Brote, la mascota de ejemplo. En el taller
    la reemplazas por una inventada por ti.

@@ -52,14 +52,30 @@ git config --global user.email "tu@correo.com"
 ¿No quieres instalar git? Descarga el ZIP del proyecto. Para tener puntos de rescate,
 copia la carpeta entera antes de cada cambio grande (`mascota-copia-1`, `mascota-copia-2`...).
 
+### 5. Una cuenta de GitHub (recomendada)
+
+Es gratis ([github.com/signup](https://github.com/signup)). Con ella creas tu propia copia
+del proyecto y, si quieres, la publicas al final del taller.
+
 ## Descarga el proyecto
 
-```bash
-git clone <la dirección que te dieron>
-cd <la carpeta que se creó>
-```
+El proyecto es una plantilla de GitHub: <https://github.com/Fedgutcor/tu-mascota-con-ia>
 
-o botón **Code → Download ZIP** y descomprímelo.
+**Con cuenta de GitHub (recomendado):**
+
+1. En esa página pulsa **Use this template → Create a new repository**.
+2. Ponle un nombre (por ejemplo `mi-mascota`). Déjalo **público** si quieres publicar tu
+   mascota al final (con una cuenta gratuita, GitHub Pages sólo publica repositorios
+   públicos).
+3. En tu repositorio nuevo, botón verde **Code** → copia la dirección HTTPS, y clónalo:
+
+   ```bash
+   git clone <la dirección de tu repositorio>
+   cd <la carpeta que se creó>
+   ```
+
+**Sin cuenta de GitHub:** en la página de la plantilla, **Code → Download ZIP**, y
+descomprímelo.
 
 ## Comprobación final (2 minutos)
 
@@ -111,9 +127,10 @@ Si el puerto 8000 está ocupado, usa otro número (8001, 8080...).
 Con [GitHub Pages](https://docs.github.com/es/pages) tu mascota queda en internet con una
 dirección para compartir:
 
-1. Sube tu proyecto a un repositorio **tuyo** en GitHub. Con una cuenta gratuita el
-   repositorio tiene que ser **público**, así que revisa que no haya nada privado
-   (la regla 7 de `AGENTS.md` ya prohíbe claves en el código).
+1. Sube tus cambios a tu repositorio (`git push`). Si creaste el tuyo desde la plantilla,
+   ya lo tienes; si no, crea uno **tuyo** en GitHub y súbelo. Con una cuenta gratuita
+   tiene que ser **público**, así que revisa que no haya nada privado (la regla 7 de
+   `AGENTS.md` ya prohíbe claves en el código).
 2. En el repositorio: **Settings → Pages → Build and deployment → Deploy from a branch**,
    rama `main`, carpeta `/ (root)`. Guarda.
 3. La dirección aparece en esa misma página. Según GitHub, cada cambio puede tardar

@@ -10,6 +10,10 @@ permissions:
 
 jobs:
   pruebas:
+    # Sólo en la plantilla. Los repositorios que se crean con "Use this template" heredan
+    # este archivo; ahí no corre (las pruebas se abren con doble clic en pruebas.html, o
+    # con node --test). Si quieres pruebas en la nube en tu copia, borra esta línea.
+    if: github.event.repository.is_template
     strategy:
       fail-fast: false
       matrix:
