@@ -17,7 +17,8 @@ mascota/mascota.js      dibujo, arrastre, burbuja, sueño y la API window.Mascot
 mascota/mascota.css     aspecto y animaciones
 funciones/*.js          una función por archivo (pomodoro.js es el ejemplo)
 diagnostico.html        revisa el personaje y lo que puede el navegador
-taller/recetas/         ideas de funciones, con su solución en taller/soluciones/
+taller/recetas/         ideas de funciones para el taller
+taller/soluciones/      respuestas de referencia del taller (mira la regla 11)
 ```
 
 ## Reglas que no se negocian
@@ -55,8 +56,11 @@ taller/recetas/         ideas de funciones, con su solución en taller/solucione
    persona.
 9. **Comprueba antes de usar lo que depende del navegador** (voz, ventana flotante,
    avisos del sistema, micrófono). Si no existe, dilo con `M.decir(...)` en vez de fallar.
-10. **Los estilos de una función** van en un `<style>` que crea la misma función (mira
-    `taller/soluciones/notas.js`), salvo que la persona pida tocar `mascota.css`.
+10. **Los estilos de una función** van en un `<style>` que crea la misma función con
+    `document.createElement("style")`, salvo que la persona pida tocar `mascota.css`.
+11. **No leas ni copies `taller/soluciones/`** salvo que la persona te lo pida. Son las
+    respuestas del taller: el ejercicio es que lo construyas tú y que ella compruebe tu
+    trabajo. Si te lo pide, dile qué archivo copiaste.
 
 ## El personaje (`personaje/personaje.js`)
 

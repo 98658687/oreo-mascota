@@ -26,9 +26,16 @@ Mascota.agregarFuncion({
         M.decir(`No pude flotar: ${e.message}`);
         return;
       }
-      copiarEstilos(ventana.document);
+      const cargas = copiarEstilos(ventana.document);
       ventana.document.title = M.nombre;
       ventana.document.body.classList.add("ventana-flotante");
+      // Si hubo que enlazar archivos CSS, se espera a que carguen (máximo 2 s):
+      // si no, la mascota se ve un instante sin estilos, gigante, en la ventanita.
+      await Promise.race([Promise.all(cargas), new Promise((listo) => setTimeout(listo, 2000))]);
+      if (!ventana || ventana.closed) {
+        ventana = null; // la cerraron mientras cargaba: la mascota nunca salió
+        return;
+      }
       M.elemento.before(lugar);
       ventana.document.body.append(M.elemento);
       M.flotando(true);
@@ -44,8 +51,10 @@ Mascota.agregarFuncion({
       });
     }
 
-    // La ventanita nace sin estilos: se copian los de esta página.
+    // La ventanita nace sin estilos: se copian los de esta página. Devuelve las
+    // cargas pendientes de los archivos que hubo que enlazar.
     function copiarEstilos(doc) {
+      const cargas = [];
       for (const hoja of document.styleSheets) {
         try {
           const estilo = doc.createElement("style");
@@ -58,10 +67,12 @@ Mascota.agregarFuncion({
             const enlace = doc.createElement("link");
             enlace.rel = "stylesheet";
             enlace.href = hoja.href;
+            cargas.push(new Promise((listo) => (enlace.onload = enlace.onerror = listo)));
             doc.head.append(enlace);
           }
         }
       }
+      return cargas;
     }
   },
 });
