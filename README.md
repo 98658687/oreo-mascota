@@ -1,0 +1,55 @@
+# Tu mascota con IA
+
+Una mascota que vive en tu navegador y te acompaña mientras trabajas: te saluda, se
+duerme cuando no estás, te cuida 25 minutos de concentración y puede flotar encima de
+tus otras ventanas. Tú le das el personaje y las funciones; tu asistente de IA te ayuda
+a construirlas.
+
+Es HTML, CSS y JavaScript, sin instalar nada: **abre `index.html` con doble clic.**
+
+## Empezar en un minuto
+
+```bash
+git clone <la dirección de este repositorio>
+```
+
+o descarga el ZIP. Después:
+
+1. Abre `index.html` con doble clic: aparece Brote, la mascota de ejemplo.
+2. Abre `diagnostico.html`: te dice qué puede hacer tu navegador.
+3. Sigue la guía del taller: [`taller/GUIA.md`](taller/GUIA.md).
+
+¿Te falta algo por instalar? [`taller/INSTALACION.md`](taller/INSTALACION.md).
+
+## Qué trae
+
+| | |
+|---|---|
+| **Personaje** | dibujo SVG que parpadea, respira, habla y duerme; frases propias |
+| **Sueño** | se duerme tras 10 minutos sin actividad (2 de noche); la despiertas tocándola |
+| **Pomodoro** | 25 minutos con cuenta en el título de la pestaña; sobrevive a recargar |
+| **Flotar** | ventanita encima de todo (Chrome, Edge y Firefox recientes) |
+| **Control** | silencio, cuánto habla sola, posición recordada, teclado, menos movimiento si tu sistema lo pide |
+
+Las funciones nuevas se agregan como archivos en `funciones/`. Ideas con su receta en
+[`taller/recetas/`](taller/recetas/).
+
+## Para tu asistente de IA
+
+Las reglas del proyecto están en [`AGENTS.md`](AGENTS.md). Los asistentes que trabajan
+dentro de tu editor lo leen solos; si usas un chat, pégaselo al empezar.
+
+## Pruebas
+
+Si tienes Node.js:
+
+```bash
+node --test
+```
+
+Revisan la lógica (tiempo del pomodoro, cuándo dormir), que tu personaje esté completo y
+que cada función esté cargada en `index.html`.
+
+## Licencia
+
+MIT. El personaje de ejemplo también: úsalo de base o reemplázalo por el tuyo.

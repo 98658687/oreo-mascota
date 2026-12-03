@@ -1,0 +1,108 @@
+# Antes de llegar al taller
+
+Son unos 15 minutos y se hacen **en casa**: el taller dura 2 horas y no queremos gastarlas
+instalando. Al final de esta página hay una comprobación: si sale bien, estás listo.
+
+## Lo que necesitas
+
+### 1. Un navegador actualizado (obligatorio)
+
+| Navegador | ¿Sirve? |
+|---|---|
+| **Chrome o Edge** (versión 116 o más) | Todo, incluida la ventana flotante. **Recomendado.** |
+| **Firefox** (versión 151 o más) | Todo, incluida la ventana flotante. |
+| **Safari** | Todo, menos la ventana flotante (Safari no la tiene). |
+
+Para ver tu versión: menú del navegador → Ayuda → Acerca de. Si te ofrece actualizar,
+hazlo.
+
+### 2. Tu asistente de IA (obligatorio)
+
+Con tu cuenta abierta y funcionando. Sirve cualquiera:
+
+- **En un chat**: ChatGPT, Claude, Gemini, Copilot. Copias y pegas.
+- **Dentro de tu editor**: GitHub Copilot, Cursor, Claude Code, Codex, Gemini CLI. Lee y
+  edita el proyecto directamente.
+
+Un plan gratuito también sirve. No hace falta ninguna clave de API.
+
+### 3. Un editor de código (obligatorio)
+
+[Visual Studio Code](https://code.visualstudio.com/) es gratuito y funciona en Windows,
+macOS y Linux. Si ya usas otro, sirve.
+
+### 4. Git (muy recomendado)
+
+Git guarda **puntos de rescate**: si tu IA rompe algo, vuelves al último que funcionaba en
+un segundo.
+
+- **Windows**: instala [Git for Windows](https://git-scm.com/download/win) con las
+  opciones que trae por defecto.
+- **macOS**: abre Terminal y escribe `git --version`. Si no lo tienes, macOS te ofrece
+  instalar las "herramientas de línea de comandos": acepta.
+- **Linux**: `sudo apt install git` (Debian, Ubuntu, Mint) o el gestor de tu distribución.
+
+Una sola vez, dile a git quién eres:
+
+```bash
+git config --global user.name "Tu nombre"
+git config --global user.email "tu@correo.com"
+```
+
+¿No quieres instalar git? Descarga el ZIP del proyecto. Para tener puntos de rescate,
+copia la carpeta entera antes de cada cambio grande (`mascota-copia-1`, `mascota-copia-2`...).
+
+## Descarga el proyecto
+
+```bash
+git clone <la dirección que te dieron>
+cd <la carpeta que se creó>
+```
+
+o botón **Code → Download ZIP** y descomprímelo.
+
+## Comprobación final (2 minutos)
+
+1. Abre la carpeta del proyecto en tu editor.
+2. Abre **`index.html` con doble clic** (desde el explorador de archivos). Debe aparecer
+   Brote, una plantita verde que te saluda. Tócala; arrástrala.
+3. Abre **`diagnostico.html`** con doble clic. Mira que **"Tu personaje"** salga ✅.
+4. Copia el **resumen** del final de esa página: si algo sale ❌, tráelo al taller.
+5. Si instalaste git, guarda tu primer punto de rescate:
+
+   ```bash
+   git add -A
+   git commit -m "arranque"
+   ```
+
+Listo. Nos vemos en el taller.
+
+---
+
+## ¿Hace falta un servidor? Casi nunca
+
+En Chrome, Edge y Firefox **todo funciona con doble clic**, incluida la ventana flotante
+(lo medimos en Chrome 158, Chromium 159 y Firefox 159). Sólo si `diagnostico.html` dice
+**"contexto seguro: no"**, abre la página con un servidor local, desde la carpeta del
+proyecto:
+
+| Si tienes... | Escribe | Y abre |
+|---|---|---|
+| Python (macOS y Linux suelen traerlo) | `python3 -m http.server 8000` | `http://localhost:8000` |
+| Python en Windows | `py -m http.server 8000` | `http://localhost:8000` |
+| Node.js | `npx serve` | la dirección que te muestre |
+
+Si el puerto 8000 está ocupado, usa otro número (8001, 8080...).
+
+## Publicar tu mascota (opcional, para compartirla)
+
+Con [GitHub Pages](https://docs.github.com/es/pages) tu mascota queda en internet con una
+dirección para compartir:
+
+1. Sube tu proyecto a un repositorio **tuyo** en GitHub. Con una cuenta gratuita el
+   repositorio tiene que ser **público**, así que revisa que no haya nada privado
+   (la regla 7 de `AGENTS.md` ya prohíbe claves en el código).
+2. En el repositorio: **Settings → Pages → Build and deployment → Deploy from a branch**,
+   rama `main`, carpeta `/ (root)`. Guarda.
+3. La dirección aparece en esa misma página. Según GitHub, cada cambio puede tardar
+   **hasta 10 minutos** en publicarse.
