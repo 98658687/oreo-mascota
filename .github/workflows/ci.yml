@@ -30,7 +30,9 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          node --test 2>&1 | tee salida.txt
+          # TAP explícito: desde Node 23 el reporter por defecto es "spec" y no trae
+          # la línea "# tests N" que se cuenta abajo (con Node 26 daba 0 y la CI fallaba).
+          node --test --test-reporter=tap 2>&1 | tee salida.txt
           total=$(sed -n 's/^# tests \([0-9]*\)$/\1/p' salida.txt)
           echo "Pruebas encontradas: ${total:-0}"
           # Cero pruebas no es verde: es que no se encontraron.
