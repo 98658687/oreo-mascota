@@ -65,8 +65,10 @@ o botón **Code → Download ZIP** y descomprímelo.
 
 1. Abre la carpeta del proyecto en tu editor.
 2. Abre **`index.html` con doble clic** (desde el explorador de archivos). Debe aparecer
-   Brote, una plantita verde que te saluda. Tócala; arrástrala.
-3. Abre **`diagnostico.html`** con doble clic. Mira que **"Tu personaje"** salga ✅.
+   Brote, una plantita verde que te saluda (es el ejemplo: en el taller crearás tu propio
+   personaje). Tócala; arrástrala.
+3. Abre **`diagnostico.html`** con doble clic. Mira que **"Tu personaje"** salga ✅. La fila **"¿Es tu
+   personaje?"** sale ⚠️ porque todavía es Brote: es normal, eso lo haces en el taller.
 4. Copia el **resumen** del final de esa página: si algo sale ❌, tráelo al taller.
 5. Tu primer punto de rescate:
    - **Si clonaste con git**: ya lo tienes, el clon trae la historia. Comprueba que git

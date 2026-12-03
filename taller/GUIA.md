@@ -3,8 +3,8 @@
 **Duración:** 2 horas · **Trae:** tu computador con lo de [INSTALACION.md](INSTALACION.md)
 listo · **Sabes:** usar tu asistente de IA; no hace falta saber programar mucho.
 
-Vas a salir con una mascota **tuya**: tu personaje, sus frases y dos funciones útiles que
-elegiste. Tu IA construye; **tú diriges y compruebas**. Esa es la habilidad que se entrena
+Vas a salir con una mascota **tuya**: un personaje inventado por ti, con su voz, y dos
+funciones útiles que elegiste. Tu IA construye; **tú diriges y compruebas**. Esa es la habilidad que se entrena
 hoy: pedirle bien a una IA, revisar lo que hizo y saber volver atrás cuando se equivoca.
 
 ---
@@ -25,7 +25,8 @@ nuevos que haya creado los borras a mano). Sin git: copia la carpeta antes.
 
 ## 0 · Arranque (10 min)
 
-1. Abre el proyecto en tu editor y `index.html` con doble clic. Aparece **Brote**.
+1. Abre el proyecto en tu editor y `index.html` con doble clic. Aparece **Brote**, el personaje de ejemplo:
+   en el bloque 1 lo reemplazas por el tuyo.
 2. Juega un minuto: tócala, arrástrala, muévela con las flechas, prueba **🌙 Dormir** y
    **💬 Charla**.
 3. Prueba el pomodoro sin esperar 25 minutos: agrega `?minutos=0.2` al final de la
@@ -43,6 +44,10 @@ nuevos que haya creado los borras a mano). Sin git: copia la carpeta antes.
 - su nombre,
 - su personalidad en tres palabras,
 - para qué te acompaña (estudiar, programar, dibujar...).
+
+**Tiene que ser tuyo:** inventado por ti, aunque te inspire algo que te gusta. Nada de
+personajes de series, juegos, películas, marcas o mascotas de instituciones: tienen dueño,
+y tu mascota se puede publicar. Si tu IA te dibuja uno de esos, pídele otro.
 
 **b. El dibujo.** Pídeselo a tu IA con este texto, completando lo que va entre `[ ]`:
 
@@ -90,10 +95,14 @@ frases: {
 **e. Comprueba.** Recarga `index.html` y `diagnostico.html`:
 
 - [ ] "Tu personaje" sale ✅ en el diagnóstico (si sale ❌, la lista dice qué falta).
+- [ ] "¿Es tu personaje?" sale ✅: ya no es Brote.
 - [ ] Parpadea, y cuando habla se le mueve la boca.
 - [ ] Con **🌙 Dormir** cierra los ojos.
 
 Si algo falla, pégale a tu IA el mensaje del diagnóstico. **Punto de rescate.**
+
+**¿El dibujo no sale después de dos intentos?** Simplifica: pide la misma mascota hecha
+sólo con círculos, elipses y dos colores. Casi nunca falla, y sigue siendo tuya.
 
 > ¿Prefieres una imagen hecha con IA? Pide un PNG **con fondo transparente** y usa
 > `dibujo: { imagenes: { normal: "personaje/normal.png" } }`. Funciona, pero parpadear y

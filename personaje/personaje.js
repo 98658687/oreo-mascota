@@ -1,6 +1,10 @@
 /*
  * personaje.js — TU MASCOTA. Este es el archivo que más vas a cambiar.
  *
+ * Brote es el EJEMPLO. En el taller lo reemplazas por un personaje inventado por ti:
+ * tu dibujo, tu nombre y tus frases. (data-ejemplo marca el dibujo de Brote; el
+ * diagnóstico la usa para saber si todavía es el de ejemplo.)
+ *
  * Reglas para que todo funcione (las revisa diagnostico.html y `node --test`):
  *   - nombre: cómo se llama.
  *   - frases: una lista por cada momento. Al menos una frase en cada uno.
@@ -30,7 +34,7 @@ const PERSONAJE = {
 
   dibujo: {
     svg: `
-<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" data-ejemplo="brote">
   <ellipse cx="100" cy="186" rx="58" ry="8" fill="#000" opacity="0.12"/>
   <g class="mueve">
     <path d="M100 52 C100 40 99 30 97 22" stroke="#3f7d32" stroke-width="5" fill="none" stroke-linecap="round"/>

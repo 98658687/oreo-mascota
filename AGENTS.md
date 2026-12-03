@@ -64,6 +64,10 @@ taller/soluciones/      respuestas de referencia del taller (mira la regla 11)
 
 ## El personaje (`personaje/personaje.js`)
 
+- **El personaje lo inventa la persona.** No dibujes ni copies personajes con dueño (de
+  series, juegos, películas, marcas o mascotas de instituciones), aunque te los pidan con
+  otro nombre: explica por qué y propón uno original inspirado en lo que le gusta.
+- Brote es el ejemplo: su dibujo lleva `data-ejemplo`. El dibujo nuevo no lo lleva.
 - Un objeto `PERSONAJE` con `nombre`, `descripcion`, `frases` y `dibujo`.
 - `frases` tiene estas categorías, cada una con al menos una frase corta:
   `saludo`, `toque`, `ocio`, `dormir`, `despertar`, `pomodoroInicio`, `pomodoroFin`.

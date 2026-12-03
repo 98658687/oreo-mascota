@@ -15,7 +15,8 @@ git clone <la dirección de este repositorio>
 
 o descarga el ZIP. Después:
 
-1. Abre `index.html` con doble clic: aparece Brote, la mascota de ejemplo.
+1. Abre `index.html` con doble clic: aparece Brote, la mascota de ejemplo. En el taller
+   la reemplazas por una inventada por ti.
 2. Abre `diagnostico.html`: te dice qué puede hacer tu navegador.
 3. Sigue la guía del taller: [`taller/GUIA.md`](taller/GUIA.md).
 
@@ -52,4 +53,4 @@ que cada función esté cargada en `index.html`.
 
 ## Licencia
 
-MIT. El personaje de ejemplo también: úsalo de base o reemplázalo por el tuyo.
+MIT. Brote, el personaje de ejemplo, está para que lo reemplaces por uno tuyo.

@@ -96,6 +96,20 @@
         }
       }
 
+      // 1b. ¿Es tuyo? El taller termina con un personaje inventado por la persona.
+      fila("propio", "¿Es tu personaje?");
+      if (typeof PERSONAJE !== "undefined") {
+        const nombreEjemplo = PERSONAJE.nombre === "Brote";
+        const dibujoEjemplo = !!(PERSONAJE.dibujo && PERSONAJE.dibujo.svg && PERSONAJE.dibujo.svg.includes("data-ejemplo"));
+        if (nombreEjemplo && dibujoEjemplo)
+          poner("propio", "⚠️", "Todavía es Brote, el personaje de ejemplo.", "En el bloque 1 del taller inventas el tuyo: dibujo, nombre y frases.");
+        else if (dibujoEjemplo)
+          poner("propio", "⚠️", `Se llama ${PERSONAJE.nombre}, pero el dibujo sigue siendo el de Brote.`, "Pídele a tu IA el dibujo de tu personaje (taller/GUIA.md, bloque 1).");
+        else if (nombreEjemplo)
+          poner("propio", "⚠️", "El dibujo es nuevo, pero se sigue llamando Brote.", "Ponle su nombre en personaje/personaje.js.");
+        else poner("propio", "✅", `${PERSONAJE.nombre} es tuyo.`, "");
+      } else poner("propio", "❌", "No se cargó personaje.js.", "Arregla primero la fila de arriba.");
+
       // 2. Dónde está abierta la página -----------------------------------------
       fila("pagina", "Cómo abriste la página");
       const archivo = location.protocol === "file:";
