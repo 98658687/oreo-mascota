@@ -70,7 +70,9 @@ o botón **Code → Download ZIP** y descomprímelo.
 4. Copia el **resumen** del final de esa página: si algo sale ❌, tráelo al taller.
 5. Tu primer punto de rescate:
    - **Si clonaste con git**: ya lo tienes, el clon trae la historia. Comprueba que git
-     funciona con `git status`: debe decir `nothing to commit, working tree clean`.
+     funciona con `git status`: debe decir que no hay nada para hacer commit
+     (`nothing to commit, working tree clean`, o en español `nada para hacer commit, el
+     árbol de trabajo está limpio`).
    - **Si bajaste el ZIP y tienes git**: abre una terminal en la carpeta del proyecto y
      escribe, uno por línea:
 
