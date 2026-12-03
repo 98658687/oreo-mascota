@@ -68,12 +68,19 @@ o botón **Code → Download ZIP** y descomprímelo.
    Brote, una plantita verde que te saluda. Tócala; arrástrala.
 3. Abre **`diagnostico.html`** con doble clic. Mira que **"Tu personaje"** salga ✅.
 4. Copia el **resumen** del final de esa página: si algo sale ❌, tráelo al taller.
-5. Si instalaste git, guarda tu primer punto de rescate:
+5. Tu primer punto de rescate:
+   - **Si clonaste con git**: ya lo tienes, el clon trae la historia. Comprueba que git
+     funciona con `git status`: debe decir `nothing to commit, working tree clean`.
+   - **Si bajaste el ZIP y tienes git**: abre una terminal en la carpeta del proyecto y
+     escribe, uno por línea:
 
-   ```bash
-   git add -A
-   git commit -m "arranque"
-   ```
+     ```bash
+     git init
+     git add -A
+     git commit -m "arranque"
+     ```
+
+   - **Sin git**: copia la carpeta entera y llámala `mascota-copia-1`.
 
 Listo. Nos vemos en el taller.
 

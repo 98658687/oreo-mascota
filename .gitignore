@@ -5,3 +5,4 @@ herramientas/aceptacion/resultados/
 .env
 *.key
 *.pem
+*.p12

@@ -163,12 +163,12 @@
       else poner("flotar", window.isSecureContext ? "✅" : "⚠️", window.isSecureContext ? "Disponible: busca el botón 🪟 Flotar." : "Existe, pero pide contexto seguro.", window.isSecureContext ? "" : "Ábrela con un servidor local (mira taller/INSTALACION.md).");
 
       // 7. Avisos del sistema ----------------------------------------------------
-      fila("avisos", "Avisos del sistema (receta extra)");
+      fila("avisos", "Avisos del sistema (para ir más allá, no se usan en el taller)");
       if (!("Notification" in window)) poner("avisos", "❌", "No tiene avisos del sistema.", "Usa el aviso dentro de la página y el sonido.");
       else poner("avisos", window.isSecureContext ? "⚠️" : "❌", `Permiso actual: ${Notification.permission}.`, "Aunque des permiso, tu sistema operativo puede silenciarlos (modo concentración, no molestar). Por eso el aviso principal es el de la página.");
 
       // 8. Escuchar --------------------------------------------------------------
-      fila("escuchar", "Escuchar tu voz");
+      fila("escuchar", "Escuchar tu voz (para ir más allá)");
       const Reconocimiento = window.SpeechRecognition || window.webkitSpeechRecognition;
       poner("escuchar", Reconocimiento ? "⚠️" : "❌", Reconocimiento ? "Existe en este navegador (pide permiso de micrófono)." : "Este navegador no reconoce voz.", Reconocimiento ? "No todas las versiones lo traen igual: pruébalo antes de elegirlo." : "");
 
