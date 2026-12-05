@@ -157,6 +157,25 @@ test("los bloques de la guía suman como mucho 3 horas, y la guía dice 3 horas"
   assert.ok(total <= 180 && total >= 160, `los bloques suman ${total} minutos; deben quedar entre 160 y 180`);
 });
 
+// ── La hoja de prompts no se aparta de la guía ni de las recetas ──────────
+
+const bloquesTexto = (md) => [...md.matchAll(/```text\n([\s\S]*?)```/g)].map((m) => m[1]);
+
+test("taller/PROMPTS.md trae, tal cual, cada prompt de la guía y de las recetas", () => {
+  assert.ok(fs.existsSync(path.join(RAIZ, "taller/PROMPTS.md")), "falta taller/PROMPTS.md");
+  const hoja = leer("taller/PROMPTS.md");
+  const fuentes = ["taller/GUIA.md", ...listar("taller/recetas", ".md").filter((f) => /^\d\d-/.test(f)).map((f) => `taller/recetas/${f}`)];
+  let total = 0;
+  for (const rel of fuentes) {
+    for (const prompt of bloquesTexto(leer(rel))) {
+      total++;
+      assert.ok(hoja.includes(prompt), `taller/PROMPTS.md no trae tal cual un prompt de ${rel}, que empieza:\n${prompt.slice(0, 90)}`);
+    }
+  }
+  // La guía trae 4 prompts y cada receta al menos uno: si no aparecen, no se comprobó nada.
+  assert.ok(total >= 4 + RECETAS_MINIMAS, `sólo encontré ${total} prompts en la guía y las recetas`);
+});
+
 test("el plan del facilitador va de 0 a 180 sin huecos ni cruces (sólo en la fuente)", (t) => {
   const ruta = path.join(RAIZ, "privado/guia-facilitador.md");
   if (!fs.existsSync(ruta)) return t.skip("privado/ no se publica");

@@ -21,7 +21,8 @@ Sin cuenta de GitHub: **Code → Download ZIP**. Después:
 1. Abre `index.html` con doble clic: aparece Brote, la mascota de ejemplo. En el taller
    la reemplazas por una inventada por ti.
 2. Abre `diagnostico.html`: te dice qué puede hacer tu navegador.
-3. Sigue la guía del taller: [`taller/GUIA.md`](taller/GUIA.md).
+3. Sigue la guía del taller: [`taller/GUIA.md`](taller/GUIA.md). Los prompts, listos para
+   copiar: [`taller/PROMPTS.md`](taller/PROMPTS.md).
 
 ¿Te falta algo por instalar? [`taller/INSTALACION.md`](taller/INSTALACION.md).
 

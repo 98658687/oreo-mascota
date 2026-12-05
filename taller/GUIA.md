@@ -10,6 +10,9 @@ qué hace. Tu IA construye; **tú diriges y compruebas**. Esa es la habilidad qu
 hoy: pedirle bien a una IA, revisar lo que hizo, exigirle una prueba y saber volver atrás
 cuando se equivoca.
 
+**Todos los prompts juntos, listos para copiar:** [PROMPTS.md](PROMPTS.md). Trae también
+qué pedirle a tu IA cuando algo sale mal.
+
 ---
 
 ## La regla de oro: punto de rescate antes de pedir
