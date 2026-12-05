@@ -49,26 +49,67 @@ otra cosa (por ejemplo, «devuélveme el SVG completo»).
 
 ## 1 · Inventa tu personaje
 
-La idea, el nombre y la voz son tuyos. La IA pregunta; tú decides.
+La idea, el nombre y la voz son tuyos. La IA pregunta; tú decides. Al final te deja tres
+cosas: el resumen, su descripción visual (la pegas en el paso 2) y el prompt de su hoja de
+stickers (lo usas en el paso 2, cuando ya tengas su dibujo).
 
 ```text
 Quiero inventar la mascota que me va a acompañar mientras [estudio / programo / dibujo / ...].
 Mi idea inicial es: [un animal, un objeto, una planta o un ser inventado; lo que se te ocurra].
 No la inventes tú: la mascota es mía. Hazme 5 preguntas, una a la vez, para que yo decida
 cómo es: su forma, sus colores, su personalidad, una manía suya y cómo habla.
+Antes del resumen, pregúntame lo que falte: su nombre y, si no te lo dije, para qué me acompaña.
 Al final, resume mis respuestas en 4 líneas: qué es, su nombre, su personalidad en tres
 palabras y para qué me acompaña.
+Después escribe su descripción visual, para que yo la pegue igual en cada pedido de dibujo.
+Usa sólo lo que yo decidí; si falta un dato, pregúntamelo en vez de inventarlo:
+- Forma: su cuerpo, sus proporciones y sus partes.
+- Colores: el de cada parte y, si cambia de color, cuándo.
+- Lo que se mueve: la parte que se mece (cola, antena, oreja, hoja) y qué indica, si indica algo.
+- Detalle propio: lo que la hace inconfundible.
+- Estilo: simple y tierno, formas redondeadas, colores planos, sin degradados, cuerpo completo.
+Por último, escríbeme el prompt de su hoja de stickers, listo para copiar, en este orden:
+1. Esta frase, tal cual:
+Usa EXACTAMENTE el personaje de la imagen de referencia que adjunto y crea una hoja con
+15 stickers distintos de él.
+2. «El personaje:» y su descripción visual.
+3. 15 stickers numerados, uno por línea, sacados de lo que yo decidí: sus estados, su manía,
+   su personalidad y sus caras feliz, concentrada, arrastrada y dormida.
+4. Estas reglas, copiadas tal cual:
+- Stickers 2D, colores planos, contorno oscuro grueso alrededor de todo el personaje, sin
+  degradados ni sombras.
+- El personaje es IDÉNTICO en los 15: mismo diseño, proporciones y tamaño. Sólo cambian la
+  expresión, la pose y el color cuando un sticker lo pide.
+- Imagen horizontal: 5 columnas × 3 filas, en el orden de la lista, de izquierda a derecha
+  y de arriba abajo.
+- Fondo BLANCO puro (#FFFFFF), liso. Ningún sticker toca a otro ni el borde de la imagen.
+- Cada sticker es UNA SOLA PIEZA: lo que lo acompaña (gotas, líneas de movimiento, objetos)
+  toca su cuerpo.
+- Si el personaje o una parte suya es blanca, píntala blanco hueso para que no se pierda en
+  el fondo.
+- SIN TEXTO: ni nombres, ni números, ni letras.
+- SIN LÍNEAS DE CUADRÍCULA y SIN MARCOS: ni bordes, ni tarjetas, ni contornos de troquel
+  alrededor de cada sticker.
 Si mi idea se parece a un personaje con dueño (de una serie, un juego, una película, una
 marca o una institución), dímelo y ayúdame a volverla original.
 ```
 
-<details><summary>Así quedó el resumen del ejemplo (Brote)</summary>
+<details><summary>Así quedaron el resumen y la descripción del ejemplo (Brote)</summary>
 
 ```text
-Qué es: un brote de planta, verde, que vive en una maceta.
+Qué es: un brote de planta, verde.
 Nombre: Brote.
 Personalidad: tranquilo, curioso, paciente.
 Me acompaña mientras estudio: crece cuando termino lo que empiezo.
+
+Descripción visual:
+- Forma: cuerpo redondo, más ancho abajo, con una panza ovalada; en la cabeza, un tallo
+  corto y un poco curvo con dos hojas.
+- Colores: cuerpo verde claro, panza verde más pálido, hojas en dos tonos de verde, ojos
+  oscuros con un brillo blanco, mejillas rosadas.
+- Lo que se mueve: el tallo con sus dos hojas, que se mece.
+- Detalle propio: las mejillas rosadas.
+- Estilo: simple y tierno, formas redondeadas, colores planos, sin degradados, cuerpo completo.
 ```
 
 </details>
@@ -77,8 +118,9 @@ Me acompaña mientras estudio: crece cuando termino lo que empiezo.
 
 ## 2 · Su dibujo
 
-Completa lo que va entre corchetes con lo que decidiste. Las reglas técnicas no se
-tocan: el diagnóstico las revisa una por una.
+En `[qué es, colores, rasgos]` pega la descripción visual del paso 1; si no la tienes,
+escribe qué es, sus colores y sus rasgos. Las reglas técnicas no se tocan: el diagnóstico
+las revisa una por una.
 
 ```text
 Necesito el dibujo de mi mascota como SVG para una página web.
@@ -95,6 +137,38 @@ Reglas técnicas (son importantes):
   fill de cada forma.
 Devuélveme sólo el código SVG.
 ```
+
+### Su hoja de stickers (5 × 3)
+
+Cuando tu mascota ya se vea en la página, toma una captura de pantalla de ella: esa es la
+imagen de referencia. Abre una IA que genere imágenes (por ejemplo ChatGPT o Gemini),
+adjunta la captura y pega el prompt de stickers que te dejó el paso 1. Si no lo tienes,
+completa este:
+
+```text
+Usa EXACTAMENTE el personaje de la imagen de referencia que adjunto y crea una hoja con
+15 stickers distintos de él.
+El personaje: [pega la descripción visual del paso 1]
+Stickers, en este orden:
+[pega los 15 stickers que te dejó el paso 1, o escribe los tuyos: uno por línea, numerados]
+Reglas:
+- Stickers 2D, colores planos, contorno oscuro grueso alrededor de todo el personaje, sin
+  degradados ni sombras.
+- El personaje es IDÉNTICO en los 15: mismo diseño, proporciones y tamaño. Sólo cambian la
+  expresión, la pose y el color cuando un sticker lo pide.
+- Imagen horizontal: 5 columnas × 3 filas, en el orden de la lista, de izquierda a derecha
+  y de arriba abajo.
+- Fondo BLANCO puro (#FFFFFF), liso. Ningún sticker toca a otro ni el borde de la imagen.
+- Cada sticker es UNA SOLA PIEZA: lo que lo acompaña (gotas, líneas de movimiento, objetos)
+  toca su cuerpo.
+- Si el personaje o una parte suya es blanca, píntala blanco hueso para que no se pierda en
+  el fondo.
+- SIN TEXTO: ni nombres, ni números, ni letras.
+- SIN LÍNEAS DE CUADRÍCULA y SIN MARCOS: ni bordes, ni tarjetas, ni contornos de troquel
+  alrededor de cada sticker.
+```
+
+Revisa la hoja antes de usarla: 15 stickers separados, el mismo personaje en todos, sin marcos ni texto. Si sale con marcos, texto o piezas sueltas, pídela de nuevo con el mismo prompt.
 
 <a id="frases"></a>
 

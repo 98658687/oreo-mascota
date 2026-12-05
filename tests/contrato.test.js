@@ -176,6 +176,42 @@ test("taller/PROMPTS.md trae, tal cual, cada prompt de la guía y de las recetas
   assert.ok(total >= 4 + RECETAS_MINIMAS, `sólo encontré ${total} prompts en la guía y las recetas`);
 });
 
+// Lo que vuelve recortable la hoja de stickers: sin una de estas reglas el modelo dibuja
+// tarjetas, texto o piezas sueltas, el personaje cambia entre stickers o el recorte falla.
+const REGLAS_HOJA = ["imagen de referencia", "IDÉNTICO", "5 columnas × 3 filas", "Fondo BLANCO",
+  "UNA SOLA PIEZA", "blanco hueso", "SIN TEXTO", "SIN LÍNEAS DE CUADRÍCULA", "SIN MARCOS"];
+
+test("el prompt de ideas pregunta lo que su resumen pide y deja la descripción visual", () => {
+  const hoja = leer("taller/PROMPTS.md");
+  const seccionIdea = hoja.split('<a id="idea"></a>')[1]?.split('<a id="dibujo"></a>')[0] ?? "";
+  const [prompt] = bloquesTexto(seccionIdea);
+  assert.ok(prompt, "no encontré el prompt de la sección «Inventa tu personaje»");
+  const corte = prompt.indexOf("Al final, resume");
+  assert.ok(corte > 0, "el prompt de ideas ya no pide el resumen final");
+  // Si el resumen pide un dato que nadie preguntó, la IA lo inventa: y la mascota es de la persona.
+  const antesDelResumen = prompt.slice(0, corte);
+  for (const dato of ["su nombre", "para qué me acompaña"]) {
+    assert.ok(antesDelResumen.includes(dato), `el resumen pide «${dato}», pero el prompt no lo pregunta antes`);
+  }
+  // La descripción visual se pega igual en cada pedido de dibujo: es lo que mantiene al personaje idéntico.
+  for (const campo of ["- Forma:", "- Colores:", "- Lo que se mueve:", "- Detalle propio:", "- Estilo:"]) {
+    assert.ok(prompt.includes(campo), `al prompt de ideas le falta el campo «${campo}» de la descripción visual`);
+  }
+  for (const regla of REGLAS_HOJA) {
+    assert.ok(prompt.includes(regla), `el paso 1 no deja el prompt de la hoja de stickers con «${regla}»`);
+  }
+});
+
+test("el paso 2 trae el prompt de la hoja de stickers con todas sus reglas", () => {
+  const hoja = leer("taller/PROMPTS.md");
+  const seccionDibujo = hoja.split('<a id="dibujo"></a>')[1]?.split('<a id="frases"></a>')[0] ?? "";
+  const prompt = bloquesTexto(seccionDibujo).find((b) => b.includes("Usa EXACTAMENTE"));
+  assert.ok(prompt, "la sección «Su dibujo» no trae el prompt de la hoja de stickers");
+  for (const regla of REGLAS_HOJA) {
+    assert.ok(prompt.includes(regla), `al prompt de la hoja de stickers del paso 2 le falta «${regla}»`);
+  }
+});
+
 test("el plan del facilitador va de 0 a 180 sin huecos ni cruces (sólo en la fuente)", (t) => {
   const ruta = path.join(RAIZ, "privado/guia-facilitador.md");
   if (!fs.existsSync(ruta)) return t.skip("privado/ no se publica");
