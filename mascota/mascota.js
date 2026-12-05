@@ -179,15 +179,30 @@
     elemento.style.top = pos.y + "px";
     burbuja.classList.toggle("abajo", pos.y < 110);
   }
+  const posGuardada = !!pos;
   function posicionInicial() {
     const v = vista();
     const t = tamano();
+    // Sin posición guardada: encima de la barra de botones (en pantallas angostas la barra crece).
+    const tope = barra ? barra.getBoundingClientRect().top - 8 : v.alto;
     if (pos) colocar(pos.x, pos.y);
-    else colocar((v.ancho - t.ancho) / 2, v.alto * 0.78 - t.alto);
+    else colocar((v.ancho - t.ancho) / 2, Math.min(v.alto * 0.78, tope) - t.alto);
   }
   posicionInicial();
+  if (!posGuardada && barra && "ResizeObserver" in window) {
+    const vigiaBarra = new ResizeObserver(() => {
+      if (arrastre || estado.flotando || leer("posicion", null)) return vigiaBarra.disconnect();
+      pos = null;
+      posicionInicial();
+    });
+    vigiaBarra.observe(barra);
+  }
   // Con imágenes, el tamaño real se conoce cuando la imagen termina de cargar.
-  if (img && !img.complete) img.addEventListener("load", () => !estado.flotando && posicionInicial(), { once: true });
+  if (img && !img.complete) img.addEventListener("load", () => {
+    if (estado.flotando) return;
+    if (!leer("posicion", null)) pos = null;
+    posicionInicial();
+  }, { once: true });
   window.addEventListener("resize", () => !estado.flotando && pos && colocar(pos.x, pos.y));
 
   let arrastre = null;
