@@ -1,6 +1,6 @@
 # Oreo, mi mascota alebrije
 
-![Oreo](personaje/stickers/oreo-01.png)
+![Oreo](personaje/caras/oreo-normal.png)
 
 Oreo es el alebrije de mi perro: alegre, gruñón y cariñoso. Vive en el navegador y me
 acompaña mientras trabajo en el computador. Cambia de sticker según lo que le pasa

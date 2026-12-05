@@ -32,15 +32,14 @@ const PERSONAJE = {
     pomodoroFin: ["¡Lo lograste! Merecemos una pausa.", "¡Bien hecho, John! Estírate un poco.", "Tiempo de descanso. ¿Agua?", "¡Tarea cumplida!"],
   },
 
-  // Las caras son stickers recortados de la hoja de stickers de Oreo (personaje/stickers/).
-  // Para cambiar una cara, cambia el número del sticker.
+  // Caras en alta calidad (personaje/caras/). Los 15 stickers originales siguen en personaje/stickers/.
   dibujo: {
     imagenes: {
-      normal: "personaje/stickers/oreo-01.png",      // sentado, feliz de frente
-      feliz: "personaje/stickers/oreo-07.png",       // salta de alegría (cuando lo toco)
-      concentrada: "personaje/stickers/oreo-04.png", // tecleando (durante el pomodoro)
-      arrastrada: "personaje/stickers/oreo-13.png",  // tirado, cansado (cuando lo muevo)
-      dormida: "personaje/stickers/oreo-14.png",     // enroscado, dormido
+      normal: "personaje/caras/oreo-normal.png",           // sentado, feliz de frente
+      feliz: "personaje/caras/oreo-feliz.png",             // salta de alegría (cuando lo toco)
+      concentrada: "personaje/caras/oreo-concentrada.png", // tecleando con ceño fruncido (pomodoro)
+      arrastrada: "personaje/caras/oreo-arrastrada.png",   // mirada cansada (cuando lo muevo)
+      dormida: "personaje/caras/oreo-dormida.png",         // ojos cerrados y zetas
     },
   },
 };

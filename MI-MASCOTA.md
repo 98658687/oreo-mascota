@@ -11,18 +11,20 @@ cuida durante el pomodoro.
 
 ## Sus caras
 
-Cada cara es un sticker recortado de la hoja de stickers de Oreo (`personaje/stickers/`).
-Se eligen en `personaje/personaje.js`, en `dibujo.imagenes`.
+Cada cara es una imagen en alta calidad (200 × 200 px, fondo transparente) en
+`personaje/caras/`. Se eligen en `personaje/personaje.js`, en `dibujo.imagenes`.
 
-| Momento | Estado | Sticker |
+| Momento | Estado | Imagen |
 |---|---|---|
-| Normal | `normal` | `oreo-01.png`: sentado, feliz de frente |
-| Cuando lo toco | `feliz` | `oreo-07.png`: salta de alegría |
-| Durante el pomodoro | `concentrada` | `oreo-04.png`: tecleando |
-| Cuando lo muevo | `arrastrada` | `oreo-13.png`: tirado, cansado |
-| Cuando duerme | `dormida` | `oreo-14.png`: enroscado, dormido |
+| Normal | `normal` | `oreo-normal.png`: sentado, feliz de frente |
+| Cuando lo toco | `feliz` | `oreo-feliz.png`: salta de alegría (mira un poco a la derecha) |
+| Durante el pomodoro | `concentrada` | `oreo-concentrada.png`: tecleando, ceño fruncido |
+| Cuando lo muevo | `arrastrada` | `oreo-arrastrada.png`: mirada cansada, boca torcida |
+| Cuando duerme | `dormida` | `oreo-dormida.png`: ojos cerrados y zetas |
 
-### Hacia dónde mira cada sticker
+Los 15 stickers de la hoja siguen en `personaje/stickers/` (más pequeños).
+
+### Hacia dónde mira cada sticker de la hoja
 
 | Sticker | Mira hacia | ¿Hay que voltearlo? |
 |---|---|---|
@@ -52,12 +54,6 @@ en un editor de imágenes (espejo horizontal) para que miren hacia el centro.
 ## Lo que mi IA hizo mal
 
 (Esta sección la escribo yo.)
-
-## Pendiente
-
-- Los stickers vienen de una vista previa pequeña de la hoja y se ven algo borrosos.
-  Para mejorarlos: descargo la hoja en tamaño completo desde Canva, recorto los 15 y
-  reemplazo los archivos de `personaje/stickers/` con los mismos nombres.
 
 ## Cómo abrirla
 
