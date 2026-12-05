@@ -170,6 +170,16 @@ Reglas:
 
 Revisa la hoja antes de usarla: 15 stickers separados, el mismo personaje en todos, sin marcos ni texto. Si sale con marcos, texto o piezas sueltas, pídela de nuevo con el mismo prompt.
 
+Ejemplos hechos con este prompt para Guisante, un guisante nerd que cambia de color según cómo va el trabajo:
+
+![Hoja de stickers de Guisante hecha con Gemini](ejemplos/hoja-stickers-gemini.jpg)
+
+**Gemini.** Respetó la cuadrícula, el fondo blanco y el personaje, pero dejó sueltas varias líneas de movimiento y signos: no cumplió «una sola pieza». Al recortar, déjalas fuera o pide la hoja de nuevo.
+
+![Hoja de stickers de Guisante hecha con ChatGPT](ejemplos/hoja-stickers-chatgpt.jpg)
+
+**ChatGPT.** También respetó la cuadrícula, el fondo y el personaje. Dejó sueltos los signos amarillos y varias líneas de movimiento, y en el sticker 10 la cuerda llega hasta el borde de la imagen.
+
 <a id="frases"></a>
 
 ## 3 · Sus frases

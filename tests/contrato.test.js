@@ -212,6 +212,17 @@ test("el paso 2 trae el prompt de la hoja de stickers con todas sus reglas", () 
   }
 });
 
+test("el paso 2 muestra hojas de stickers de ejemplo, y cada imagen de la hoja de prompts existe", () => {
+  const hoja = leer("taller/PROMPTS.md");
+  const imagenesDe = (md) => [...md.matchAll(/!\[[^\]]+\]\(([^)\s]+)\)/g)].map((m) => m[1]);
+  for (const rel of imagenesDe(hoja)) {
+    assert.ok(fs.existsSync(path.join(RAIZ, "taller", rel)), `taller/PROMPTS.md muestra ${rel}, que no existe`);
+  }
+  const seccionDibujo = hoja.split('<a id="dibujo"></a>')[1]?.split('<a id="frases"></a>')[0] ?? "";
+  // Un ejemplo real enseña qué revisar en la hoja; con dos se ve que el prompt funciona en más de una IA.
+  assert.ok(imagenesDe(seccionDibujo).length >= 2, "el paso 2 no muestra al menos dos hojas de stickers de ejemplo");
+});
+
 test("el plan del facilitador va de 0 a 180 sin huecos ni cruces (sólo en la fuente)", (t) => {
   const ruta = path.join(RAIZ, "privado/guia-facilitador.md");
   if (!fs.existsSync(ruta)) return t.skip("privado/ no se publica");
