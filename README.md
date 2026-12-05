@@ -1,3 +1,20 @@
+# Oreo, mi mascota alebrije
+
+![Oreo](personaje/stickers/oreo-01.png)
+
+Oreo es el alebrije de mi perro: alegre, gruñón y cariñoso. Vive en el navegador y me
+acompaña mientras trabajo en el computador. Cambia de sticker según lo que le pasa
+(feliz, concentrado, arrastrado, dormido), tiene **pomodoro** de 25 minutos y **notas**
+rápidas que se guardan al recargar.
+
+**Para usarlo: abre `index.html` con doble clic.** La ficha completa está en
+[`MI-MASCOTA.md`](MI-MASCOTA.md).
+
+Hecho a partir de la plantilla
+[Tu mascota con IA](https://github.com/Fedgutcor/tu-mascota-con-ia) (licencia MIT).
+
+---
+
 # Tu mascota con IA
 
 Una mascota que vive en tu navegador y te acompaña mientras trabajas: te saluda, se

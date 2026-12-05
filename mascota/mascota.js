@@ -129,7 +129,12 @@
 
   function cambiarImagen() {
     if (!img) return;
-    const clave = estado.dormida ? "dormida" : elemento.classList.contains("esta-feliz") ? "feliz" : "normal";
+    const tiene = (c) => elemento.classList.contains(`esta-${c}`);
+    const clave = estado.dormida ? "dormida"
+      : tiene("arrastrada") && imagenes.arrastrada ? "arrastrada"
+      : tiene("feliz") ? "feliz"
+      : estado.concentrada && imagenes.concentrada ? "concentrada"
+      : "normal";
     img.src = imagenes[clave] || imagenes.normal;
   }
 
@@ -181,6 +186,8 @@
     else colocar((v.ancho - t.ancho) / 2, v.alto * 0.78 - t.alto);
   }
   posicionInicial();
+  // Con imágenes, el tamaño real se conoce cuando la imagen termina de cargar.
+  if (img && !img.complete) img.addEventListener("load", () => !estado.flotando && posicionInicial(), { once: true });
   window.addEventListener("resize", () => !estado.flotando && pos && colocar(pos.x, pos.y));
 
   let arrastre = null;
@@ -195,7 +202,7 @@
     if (!arrastre || e.pointerId !== arrastre.id || estado.flotando) return;
     if (!arrastre.movio && Math.hypot(e.clientX - arrastre.x0, e.clientY - arrastre.y0) < 5) return;
     arrastre.movio = true;
-    elemento.classList.add("esta-arrastrada");
+    if (!elemento.classList.contains("esta-arrastrada")) { elemento.classList.add("esta-arrastrada"); cambiarImagen(); }
     colocar(e.clientX - arrastre.dx, e.clientY - arrastre.dy);
   });
   elemento.addEventListener("pointerup", (e) => {
@@ -210,6 +217,7 @@
   function terminarArrastre() {
     arrastre = null;
     elemento.classList.remove("esta-arrastrada");
+    cambiarImagen();
   }
 
   // Teclado: flechas la mueven, Enter o Espacio la tocan.
@@ -453,6 +461,7 @@
     concentrada(valor) {
       estado.concentrada = !!valor;
       elemento.classList.toggle("esta-concentrada", estado.concentrada);
+      cambiarImagen();
       if (estado.concentrada) despertar({ silencioso: true });
       // Mientras te concentras sueles trabajar en otra ventana y la página no ve
       // actividad: al terminar, la cuenta para dormir empieza de cero.
