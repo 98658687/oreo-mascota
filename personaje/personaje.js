@@ -43,6 +43,9 @@ const PERSONAJE = {
   <!-- normal -->
   <g class="cuerpo no-feliz no-concentrada no-dormida no-arrastrada">
     <image class="mueve" href="personaje/caras/cola-normal.png" x="44" y="117" width="28" height="64" style="transform-origin: 71.4% 95.3%"/>
+    <!-- Orejas aparte: las agacha de vez en cuando (sólo despierto) -->
+    <image class="oreja oreja-izq" href="personaje/caras/oreja-izq-normal.png" x="69" y="3" width="24" height="41" style="transform-origin: 70.8% 82.9%"/>
+    <image class="oreja oreja-der" href="personaje/caras/oreja-der-normal.png" x="109" y="3" width="33" height="41" style="transform-origin: 18.2% 82.9%"/>
     <image href="personaje/caras/base-normal.png" x="0" y="0" width="200" height="200"/>
     <!-- Párpados: cierra los ojos un momento cada 10 segundos -->
     <g class="parpado"><ellipse cx="93" cy="47" rx="8" ry="7" fill="#0a52b4" stroke="#14103a" stroke-width="1.2"/><path d="M87 47 Q93 51 99 47" fill="none" stroke="#14103a" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="117.5" cy="47" rx="8" ry="7" fill="#0a52b4" stroke="#14103a" stroke-width="1.2"/><path d="M111.5 47 Q117.5 51 123.5 47" fill="none" stroke="#14103a" stroke-width="1.8" stroke-linecap="round"/></g>
@@ -50,11 +53,17 @@ const PERSONAJE = {
   <!-- feliz -->
   <g class="cuerpo si-feliz">
     <image class="mueve" href="personaje/caras/cola-feliz.png" x="37" y="42" width="40" height="70" style="transform-origin: 57.5% 88.6%"/>
+    <!-- Orejas aparte: las agacha de vez en cuando (sólo despierto) -->
+    <image class="oreja oreja-izq" href="personaje/caras/oreja-izq-feliz.png" x="75" y="5" width="28" height="47" style="transform-origin: 67.9% 84.0%"/>
+    <image class="oreja oreja-der" href="personaje/caras/oreja-der-feliz.png" x="129" y="10" width="32" height="42" style="transform-origin: 15.6% 82.1%"/>
     <image href="personaje/caras/base-feliz.png" x="0" y="0" width="200" height="200"/>
   </g>
   <!-- concentrada -->
   <g class="cuerpo si-concentrada">
     <image class="mueve" href="personaje/caras/cola-concentrada.png" x="41" y="94" width="35" height="59" style="transform-origin: 54.3% 88.1%"/>
+    <!-- Orejas aparte: las agacha de vez en cuando (sólo despierto) -->
+    <image class="oreja oreja-izq" href="personaje/caras/oreja-izq-concentrada.png" x="66" y="3" width="32" height="47" style="transform-origin: 78.1% 81.9%"/>
+    <image class="oreja oreja-der" href="personaje/caras/oreja-der-concentrada.png" x="123" y="3" width="31" height="47" style="transform-origin: 22.6% 81.9%"/>
     <image href="personaje/caras/base-concentrada.png" x="0" y="0" width="200" height="200"/>
     <!-- Párpados: cierra los ojos un momento cada 10 segundos -->
     <g class="parpado"><ellipse cx="95" cy="57" rx="8" ry="7" fill="#0a52b4" stroke="#14103a" stroke-width="1.2"/><path d="M89 57 Q95 61 101 57" fill="none" stroke="#14103a" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="123" cy="57" rx="8" ry="7" fill="#0a52b4" stroke="#14103a" stroke-width="1.2"/><path d="M117 57 Q123 61 129 57" fill="none" stroke="#14103a" stroke-width="1.8" stroke-linecap="round"/></g>
@@ -62,6 +71,9 @@ const PERSONAJE = {
   <!-- arrastrada -->
   <g class="cuerpo si-arrastrada">
     <image class="mueve" href="personaje/caras/cola-arrastrada.png" x="52" y="128" width="22" height="52" style="transform-origin: 63.6% 96.2%"/>
+    <!-- Orejas aparte: las agacha de vez en cuando (sólo despierto) -->
+    <image class="oreja oreja-izq" href="personaje/caras/oreja-izq-arrastrada.png" x="69" y="3" width="24" height="41" style="transform-origin: 72.9% 82.9%"/>
+    <image class="oreja oreja-der" href="personaje/caras/oreja-der-arrastrada.png" x="109" y="3" width="33" height="41" style="transform-origin: 16.7% 82.9%"/>
     <image href="personaje/caras/base-arrastrada.png" x="0" y="0" width="200" height="200"/>
     <!-- Párpados: cierra los ojos un momento cada 10 segundos -->
     <g class="parpado"><ellipse cx="93" cy="48.5" rx="8" ry="7" fill="#0a52b4" stroke="#14103a" stroke-width="1.2"/><path d="M87 48.5 Q93 52.5 99 48.5" fill="none" stroke="#14103a" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="117.5" cy="48.5" rx="8" ry="7" fill="#0a52b4" stroke="#14103a" stroke-width="1.2"/><path d="M111.5 48.5 Q117.5 52.5 123.5 48.5" fill="none" stroke="#14103a" stroke-width="1.8" stroke-linecap="round"/></g>

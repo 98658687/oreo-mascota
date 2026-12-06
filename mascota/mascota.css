@@ -76,6 +76,11 @@ body {
 /* Párpados de Oreo: cierra y abre los ojos cada 10 segundos (sólo despierto). */
 .mascota .parpado { opacity: 0; animation: pestaneo 10s infinite; }
 .mascota.esta-dormida .parpado { display: none; }
+/* Orejas de Oreo: las agacha un momento cada 8 segundos (sólo despierto). */
+.mascota .oreja { transform-box: fill-box; }
+.mascota .oreja-izq { animation: orejaIzq 8s ease-in-out infinite; }
+.mascota .oreja-der { animation: orejaDer 8s ease-in-out infinite; }
+.mascota.esta-dormida .oreja { animation: none; }
 .mascota .boca { transform-box: fill-box; transform-origin: 50% 0; }
 .mascota .mueve {
   transform-box: fill-box;
@@ -257,6 +262,8 @@ body.ventana-flotante .mascota { position: relative; left: auto !important; top:
 @keyframes respirar { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.02, 0.98); } }
 @keyframes hablar { from { transform: scaleY(1); } to { transform: scaleY(1.7); } }
 @keyframes saltito { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-14%) scale(1.02, 0.98); } }
+@keyframes orejaIzq { 0%, 66%, 100% { transform: rotate(0); } 72%, 88% { transform: rotate(-28deg); } }
+@keyframes orejaDer { 0%, 66%, 100% { transform: rotate(0); } 72%, 88% { transform: rotate(28deg); } }
 @keyframes pestaneo { 0%, 95%, 100% { opacity: 0; } 95.5%, 98% { opacity: 1; } }
 @keyframes colita { 0%, 24%, 100% { transform: rotate(0); } 4% { transform: rotate(-12deg); } 8% { transform: rotate(12deg); } 12% { transform: rotate(-12deg); } 16% { transform: rotate(12deg); } 20% { transform: rotate(-6deg); } }
 @keyframes mecer { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
