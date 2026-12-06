@@ -38,20 +38,6 @@ const PERSONAJE = {
   dibujo: {
     svg: `
 <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-  <!-- Bloom (resplandor): toma las partes más brillantes, las difumina y las suma
-       encima con "screen", para que los colores se desborden en luz. -->
-  <defs>
-    <filter id="bloom" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
-      <feColorMatrix in="SourceGraphic" type="matrix" result="brillantes"
-        values="1.5 0 0 0 -0.5  0 1.5 0 0 -0.5  0 0 1.5 0 -0.5  0 0 0 1 0"/>
-      <feGaussianBlur in="brillantes" stdDeviation="2" result="cerca"/>
-      <feGaussianBlur in="brillantes" stdDeviation="7" result="lejos"/>
-      <feMerge result="luz0"><feMergeNode in="lejos"/><feMergeNode in="cerca"/></feMerge>
-      <feColorMatrix in="luz0" type="matrix" result="luz" values="0.75 0 0 0 0  0 0.75 0 0 0  0 0 0.75 0 0  0 0 0 0.85 0"/>
-      <feBlend in="SourceGraphic" in2="luz" mode="screen"/>
-    </filter>
-  </defs>
-  <g filter="url(#bloom)">
   <!-- Cada cara es una imagen. La cola va aparte (class="mueve") y detrás del cuerpo,
        para que se mueva sola. -->
   <!-- normal -->
@@ -96,7 +82,6 @@ const PERSONAJE = {
   <g class="cuerpo si-dormida">
     <image class="mueve" href="personaje/caras/cola-dormida.png" x="166" y="153" width="30" height="38" style="transform-origin: 3.3% 65.8%"/>
     <image href="personaje/caras/base-dormida.png" x="0" y="0" width="200" height="200"/>
-  </g>
   </g>
   <!-- Ojo y boca invisibles: las caras ya están dibujadas en las imágenes, pero la
        mascota los necesita para funcionar. -->
