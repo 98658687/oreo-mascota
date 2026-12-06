@@ -73,6 +73,9 @@ body {
   animation: parpadeo 5.5s infinite;
 }
 .mascota .ojo + .ojo { animation-delay: 0.04s; }
+/* Párpados de Oreo: cierra y abre los ojos cada 10 segundos (sólo despierto). */
+.mascota .parpado { opacity: 0; animation: pestaneo 10s infinite; }
+.mascota.esta-dormida .parpado { display: none; }
 .mascota .boca { transform-box: fill-box; transform-origin: 50% 0; }
 .mascota .mueve {
   transform-box: fill-box;
@@ -254,6 +257,7 @@ body.ventana-flotante .mascota { position: relative; left: auto !important; top:
 @keyframes respirar { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.02, 0.98); } }
 @keyframes hablar { from { transform: scaleY(1); } to { transform: scaleY(1.7); } }
 @keyframes saltito { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-14%) scale(1.02, 0.98); } }
+@keyframes pestaneo { 0%, 95%, 100% { opacity: 0; } 95.5%, 98% { opacity: 1; } }
 @keyframes colita { 0%, 24%, 100% { transform: rotate(0); } 4% { transform: rotate(-12deg); } 8% { transform: rotate(12deg); } 12% { transform: rotate(-12deg); } 16% { transform: rotate(12deg); } 20% { transform: rotate(-6deg); } }
 @keyframes mecer { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 @keyframes subir { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-28px); opacity: 0; } }
