@@ -81,6 +81,12 @@ body {
 .mascota .oreja-izq { animation: orejaIzq 8s ease-in-out infinite; }
 .mascota .oreja-der { animation: orejaDer 8s ease-in-out infinite; }
 .mascota.esta-dormida .oreja { animation: none; }
+/* Colores de Oreo iluminados todo el tiempo: más brillo y saturación, con un halo
+   verde fluorescente y fucsia que late suave. También dormido. */
+.mascota .dibujo svg {
+  filter: saturate(1.3) brightness(1.08) drop-shadow(0 0 3px #39ff14) drop-shadow(0 0 6px #ff00cc);
+  animation: brillo 3s ease-in-out infinite alternate;
+}
 .mascota .boca { transform-box: fill-box; transform-origin: 50% 0; }
 .mascota .mueve {
   transform-box: fill-box;
@@ -91,7 +97,7 @@ body {
 .mascota.esta-hablando .boca { animation: hablar 0.22s ease-in-out infinite alternate; }
 .mascota.esta-feliz .dibujo { animation: saltito 0.5s ease-out 2; }
 .mascota.esta-dormida .ojo { animation: none; transform: scaleY(0.12); }
-.mascota.esta-dormida .dibujo { animation-duration: 8s; filter: saturate(0.8) brightness(0.95); }
+.mascota.esta-dormida .dibujo { animation-duration: 8s; } /* Oreo sigue iluminado al dormir */
 
 /* Expresiones: una parte con class="si-feliz" se ve sólo feliz; con
    class="no-feliz" se esconde mientras está feliz. Igual con dormida,
@@ -262,6 +268,10 @@ body.ventana-flotante .mascota { position: relative; left: auto !important; top:
 @keyframes respirar { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.02, 0.98); } }
 @keyframes hablar { from { transform: scaleY(1); } to { transform: scaleY(1.7); } }
 @keyframes saltito { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-14%) scale(1.02, 0.98); } }
+@keyframes brillo {
+  from { filter: saturate(1.3) brightness(1.08) drop-shadow(0 0 3px #39ff14) drop-shadow(0 0 6px #ff00cc); }
+  to   { filter: saturate(1.45) brightness(1.18) drop-shadow(0 0 6px #39ff14) drop-shadow(0 0 12px #ff00cc); }
+}
 @keyframes orejaIzq { 0%, 66%, 100% { transform: rotate(0); } 72%, 88% { transform: rotate(-28deg); } }
 @keyframes orejaDer { 0%, 66%, 100% { transform: rotate(0); } 72%, 88% { transform: rotate(28deg); } }
 @keyframes pestaneo { 0%, 95%, 100% { opacity: 0; } 95.5%, 98% { opacity: 1; } }
