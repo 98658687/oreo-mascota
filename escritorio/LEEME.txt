@@ -1,0 +1,24 @@
+OREO PARA WINDOWS
+=================
+
+Cómo abrirlo
+1. Descomprime este .zip (clic derecho > Extraer todo).
+2. Entra a la carpeta "Oreo" y haz doble clic en Oreo.exe.
+   Si Windows muestra "Windows protegió su PC", pulsa "Más información" > "Ejecutar de todas formas"
+   (la app no está firmada; es normal en apps hechas en casa).
+3. Para tenerlo a mano: clic derecho en Oreo.exe > "Anclar a la barra de tareas" o crea un acceso directo.
+
+Cómo se usa
+- Arrastra la ventana desde la barra de arriba (o desde cualquier espacio vacío).
+- 📌 deja a Oreo siempre encima de tus ventanas (o no). ⤢ cambia el tamaño. — minimiza. ✕ cierra.
+- Toca a Oreo, arrástralo, usa 🍅 Pomodoro, 📝 Notas y 💬 Chat como en la página.
+
+Chat con la IA de Groq
+1. Crea una clave gratis en https://console.groq.com/keys (empieza con gsk_).
+2. En Oreo pulsa 💬 Chat > ⚙️ Ajustes, pega la clave y pulsa "Guardar clave".
+3. Background: en ⚙️ Ajustes elige un archivo .txt con lo que Oreo debe saber de ti
+   (tu trabajo, tus proyectos, cómo quieres que te hable). Hay un ejemplo en background-ejemplo.txt.
+4. Escríbele y pulsa Enviar (o Enter). Oreo pone cara de pensar y responde feliz.
+
+Tu clave, tu background y la conversación se guardan sólo en este equipo.
+Lo que escribes en el chat se envía a Groq para que responda.

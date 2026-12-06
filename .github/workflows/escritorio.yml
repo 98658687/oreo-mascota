@@ -1,0 +1,37 @@
+# Arma "Oreo para Windows" (Oreo.exe) y lo publica en Releases cada vez que cambia Oreo.
+name: Oreo para Windows
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "personaje/**"
+      - "mascota/**"
+      - "funciones/**"
+      - "escritorio/**"
+      - ".github/workflows/escritorio.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  empaquetar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Armar Oreo.exe
+        run: bash escritorio/empaquetar-windows.sh
+      - name: Publicar en Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete escritorio --yes --cleanup-tag || true
+          gh release create escritorio escritorio/dist/Oreo-escritorio-windows.zip \
+            --title "Oreo para Windows" \
+            --notes "Descarga **Oreo-escritorio-windows.zip**, descomprímelo y abre **Oreo.exe**. Instrucciones en LEEME.txt dentro del zip. Versión de ${{ github.sha }}." \
+            --latest

@@ -48,6 +48,8 @@ en un editor de imágenes (espejo horizontal) para que miren hacia el centro.
 | Vida | Cada 25 s, si está tranquilo, a veces le da sed (saca la lengua jadeando y pide agua) | Espero quieto unos minutos sin tocarlo; `pruebas.html` en verde |
 | Ladrido | Ladra "¡guau, guau!" y da un saltito cuando me recuerda algo (agua, postura, pausa, ojos, fin del pomodoro). Respeta 🔔/🔕 | Doy un clic en la página, `index.html?minutos=0.2`, pulso 🍅 y al terminar ladra; `pruebas.html` en verde |
 | Panza arriba | A los 5 minutos de dormir se gira despacio y queda con las patitas hacia arriba; al despertarlo vuelve | `index.html?panza=0.1`, pulso 🌙 y a los 6 segundos se gira |
+| Chat con IA (Groq) | 💬 Chat: Oreo responde con su voz, pone cara de pensar y responde feliz. En ⚙️ Ajustes van la clave de Groq y el background (.txt) con lo que debe saber de mí | Pongo mi clave gsk_…, cargo un .txt y le pregunto algo de lo que dice el .txt; `pruebas.html` en verde |
+| App de escritorio | `escritorio/`: Oreo.exe, ventana flotante sin marco, transparente y siempre encima; se arrastra desde la barra de arriba | Descargo "Oreo para Windows" de Releases, abro Oreo.exe y lo muevo sobre otras ventanas |
 | Movimientos | Mueve la cola cada 5 s, agacha las orejas cada 8 s, parpadea cada 10 s, teclea suave con las dos patas en el pomodoro, da dos vueltas cuando lo toco y le salen alas cuando lo arrastro | Lo toco y lo arrastro |
 | Flotar | Oreo flota encima de las otras ventanas (si el navegador lo permite) | Pulso 🪟 Flotar |
 
@@ -60,5 +62,9 @@ en un editor de imágenes (espejo horizontal) para que miren hacia el centro.
 (Esta sección la escribo yo.)
 
 ## Cómo abrirla
+
+Como app de escritorio (Windows): en GitHub, **Releases → Oreo para Windows**, descarga el .zip, descomprímelo y abre `Oreo.exe`.
+Para armarla tú: `cd escritorio`, `npm install`, `npm start` (necesita Node).
+
 
 Doble clic en `index.html`. Para ver las pruebas, doble clic en `pruebas.html`.
