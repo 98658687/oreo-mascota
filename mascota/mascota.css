@@ -81,6 +81,9 @@ body {
 .mascota .oreja-izq { animation: orejaIzq 8s ease-in-out infinite; }
 .mascota .oreja-der { animation: orejaDer 8s ease-in-out infinite; }
 .mascota.esta-dormida .oreja { animation: none; }
+/* Durante el pomodoro Oreo teclea suave, una pata y luego la otra. */
+.mascota .tecla { animation: tecleo 0.4s ease-in-out infinite; }
+.mascota .tecla-der { animation-delay: 0.2s; }
 /* Alas de Oreo: aletean mientras lo arrastras. */
 .mascota .ala { animation: aleteo 0.28s ease-in-out infinite alternate; }
 /* Colores de Oreo resaltados: más saturación, contraste y luz, sin resplandor ni sombra. */
@@ -267,6 +270,7 @@ body.ventana-flotante .mascota { position: relative; left: auto !important; top:
 @keyframes hablar { from { transform: scaleY(1); } to { transform: scaleY(1.7); } }
 @keyframes saltito { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-14%) scale(1.02, 0.98); } }
 
+@keyframes tecleo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
 @keyframes aleteo { from { transform: rotate(10deg); } to { transform: rotate(-22deg) scale(0.9, 1); } }
 @keyframes vuelta { from { transform: rotateY(0); } to { transform: rotateY(720deg); } }
 @keyframes orejaIzq { 0%, 66%, 100% { transform: rotate(0); } 72%, 88% { transform: rotate(-28deg); } }

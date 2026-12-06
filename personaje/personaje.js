@@ -49,15 +49,8 @@ const PERSONAJE = {
     <image href="personaje/caras/base-normal.png" x="0" y="0" width="200" height="200"/>
     <!-- Párpados: cierra los ojos un momento cada 10 segundos -->
     <g class="parpado"><ellipse cx="93" cy="47" rx="8" ry="7" fill="#0a52b4" stroke="#14103a" stroke-width="1.2"/><path d="M87 47 Q93 51 99 47" fill="none" stroke="#14103a" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="117.5" cy="47" rx="8" ry="7" fill="#0a52b4" stroke="#14103a" stroke-width="1.2"/><path d="M111.5 47 Q117.5 51 123.5 47" fill="none" stroke="#14103a" stroke-width="1.8" stroke-linecap="round"/></g>
-    <!-- Pata para rascarse la nariz y lengua que jadea con sed (las mueve funciones/vida.js) -->
+    <!-- Lengua que jadea con sed (la mueve funciones/vida.js) -->
     <image class="lengua" href="personaje/caras/lengua-normal.png" x="98" y="67" width="15" height="11"/>
-    <g class="pata-rasca" style="transform-origin: 124px 150px; transform-box: view-box">
-      <path d="M124 150 L108 70" stroke="#14103a" stroke-width="16" stroke-linecap="round" fill="none"/>
-      <path d="M124 150 L108 70" stroke="#2050e0" stroke-width="12" stroke-linecap="round" fill="none"/>
-      <circle cx="121" cy="133" r="2.3" fill="#39ff14"/><circle cx="117" cy="114" r="2.3" fill="#ff1fc8"/><circle cx="113" cy="95" r="2.3" fill="#39ff14"/><circle cx="110" cy="80" r="2" fill="#ff1fc8"/>
-      <ellipse cx="107" cy="64" rx="9" ry="7.5" fill="#2050e0" stroke="#14103a" stroke-width="2"/>
-      <path d="M102 59 L102 64 M107 57 L107 63 M112 59 L112 64" stroke="#14103a" stroke-width="1.5" stroke-linecap="round"/>
-    </g>
   </g>
   <!-- feliz -->
   <g class="cuerpo si-feliz">
@@ -74,6 +67,9 @@ const PERSONAJE = {
     <image class="oreja oreja-izq" href="personaje/caras/oreja-izq-concentrada.png" x="66" y="3" width="32" height="47" style="transform-origin: 78.1% 81.9%"/>
     <image class="oreja oreja-der" href="personaje/caras/oreja-der-concentrada.png" x="123" y="3" width="31" height="47" style="transform-origin: 22.6% 81.9%"/>
     <image href="personaje/caras/base-concentrada.png" x="0" y="0" width="200" height="200"/>
+    <!-- Patas sobre el teclado: teclean suave durante el pomodoro -->
+    <image class="tecla tecla-izq" href="personaje/caras/pata-izq-concentrada.png" x="82" y="104" width="22" height="23"/>
+    <image class="tecla tecla-der" href="personaje/caras/pata-der-concentrada.png" x="116" y="104" width="23" height="23"/>
     <!-- Párpados: cierra los ojos un momento cada 10 segundos -->
     <g class="parpado"><ellipse cx="95" cy="57" rx="8" ry="7" fill="#0a52b4" stroke="#14103a" stroke-width="1.2"/><path d="M89 57 Q95 61 101 57" fill="none" stroke="#14103a" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="123" cy="57" rx="8" ry="7" fill="#0a52b4" stroke="#14103a" stroke-width="1.2"/><path d="M117 57 Q123 61 129 57" fill="none" stroke="#14103a" stroke-width="1.8" stroke-linecap="round"/></g>
   </g>

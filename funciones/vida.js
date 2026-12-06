@@ -1,7 +1,6 @@
 /*
  * Vida: movimientos de perro que Oreo hace solo, cuando está despierto y tranquilo.
  *
- * - Se rasca la nariz con una pata.
  * - Le da sed: saca la lengua jadeando y te pide agua.
  *
  * Las alas (cuando lo arrastras) y las vueltas (cuando está contento) van en
@@ -12,7 +11,7 @@ Mascota.agregarFuncion({
 
   reglas: {
     cadaSegundos: 25,
-    duracion: { rascarse: 2600, sed: 4500 },
+    duracion: { sed: 4500 },
     frasesSed: [
       "Uf, tengo sed… ¿tomamos agua?",
       "Jadeo, jadeo… ¡agüita, porfa!",
@@ -21,32 +20,21 @@ Mascota.agregarFuncion({
     // Qué hace en cada turno. azar va de 0 a 1 (Math.random()).
     elegir(azar, estado) {
       if (!estado || estado.dormida || estado.concentrada || estado.arrastrada || estado.feliz) return null;
-      if (azar < 0.4) return "rascarse";
-      if (azar < 0.7) return "sed";
+      if (azar < 0.4) return "sed";
       return null;
     },
     clase(accion) {
-      return accion === "rascarse" ? "se-rasca" : accion === "sed" ? "tiene-sed" : null;
+      return accion === "sed" ? "tiene-sed" : null;
     },
   },
 
   iniciar(M, reglas) {
     const estilo = document.createElement("style");
     estilo.textContent = `
-      .mascota .pata-rasca, .mascota .lengua { opacity: 0; }
-      .mascota.se-rasca .pata-rasca { animation: rascar 2.6s ease-in-out 1; }
-      .mascota.se-rasca .parpado { animation: none; opacity: 1; }
+      .mascota .lengua { opacity: 0; }
       .mascota.tiene-sed .lengua {
         opacity: 1; transform-box: fill-box; transform-origin: 50% 0;
         animation: jadeo 0.28s ease-in-out infinite alternate;
-      }
-      @keyframes rascar {
-        0% { opacity: 0; transform: rotate(35deg); }
-        12% { opacity: 1; transform: rotate(0); }
-        24% { transform: rotate(-4deg); } 36% { transform: rotate(3deg); }
-        48% { transform: rotate(-4deg); } 60% { transform: rotate(3deg); }
-        72% { opacity: 1; transform: rotate(0); }
-        88%, 100% { opacity: 0; transform: rotate(35deg); }
       }
       @keyframes jadeo { from { transform: scaleY(1); } to { transform: scaleY(1.9); } }
     `;
@@ -76,7 +64,7 @@ Mascota.agregarFuncion({
 
     setInterval(turno, reglas.cadaSegundos * 1000);
     M.en("duerme", () => {
-      M.elemento.classList.remove("se-rasca", "tiene-sed");
+      M.elemento.classList.remove("tiene-sed");
     });
   },
 });

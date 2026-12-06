@@ -1,4 +1,4 @@
-// Pruebas de funciones/vida.js: cuándo Oreo se rasca o le da sed.
+// Pruebas de funciones/vida.js: cuándo a Oreo le da sed.
 
 prueba("vida: no se mueve solo si duerme, se concentra, lo arrastran o está feliz", () => {
   const r = reglasDe("vida");
@@ -8,19 +8,19 @@ prueba("vida: no se mueve solo si duerme, se concentra, lo arrastran o está fel
   igual(r.elegir(0.1, { feliz: true }), null);
 });
 
-prueba("vida: con azar bajo se rasca, medio le da sed y alto descansa", () => {
+prueba("vida: con azar bajo le da sed y con azar alto descansa; ya no se rasca", () => {
   const r = reglasDe("vida");
   const tranquila = { dormida: false, concentrada: false, arrastrada: false, feliz: false };
-  igual(r.elegir(0.1, tranquila), "rascarse");
-  igual(r.elegir(0.5, tranquila), "sed");
+  igual(r.elegir(0.1, tranquila), "sed");
+  igual(r.elegir(0.39, tranquila), "sed");
   igual(r.elegir(0.9, tranquila), null);
+  verdadero([0, 0.2, 0.5, 0.8, 0.99].every((a) => r.elegir(a, tranquila) !== "rascarse"));
 });
 
-prueba("vida: cada acción tiene su clase y su duración, y hay frases de sed", () => {
+prueba("vida: la sed tiene su clase y su duración, y hay frases de sed", () => {
   const r = reglasDe("vida");
-  igual(r.clase("rascarse"), "se-rasca");
   igual(r.clase("sed"), "tiene-sed");
   igual(r.clase(null), null);
-  verdadero(r.duracion.rascarse > 0 && r.duracion.sed > 0);
+  verdadero(r.duracion.sed > 0);
   verdadero(r.frasesSed.length > 0 && r.frasesSed.every((f) => f.trim().length > 0));
 });
