@@ -49,6 +49,15 @@ const PERSONAJE = {
     <image href="personaje/caras/base-normal.png" x="0" y="0" width="200" height="200"/>
     <!-- Párpados: cierra los ojos un momento cada 10 segundos -->
     <g class="parpado"><ellipse cx="93" cy="47" rx="8" ry="7" fill="#0a52b4" stroke="#14103a" stroke-width="1.2"/><path d="M87 47 Q93 51 99 47" fill="none" stroke="#14103a" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="117.5" cy="47" rx="8" ry="7" fill="#0a52b4" stroke="#14103a" stroke-width="1.2"/><path d="M111.5 47 Q117.5 51 123.5 47" fill="none" stroke="#14103a" stroke-width="1.8" stroke-linecap="round"/></g>
+    <!-- Pata para rascarse la nariz y lengua que jadea con sed (las mueve funciones/vida.js) -->
+    <image class="lengua" href="personaje/caras/lengua-normal.png" x="98" y="67" width="15" height="11"/>
+    <g class="pata-rasca" style="transform-origin: 124px 150px; transform-box: view-box">
+      <path d="M124 150 L108 70" stroke="#14103a" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <path d="M124 150 L108 70" stroke="#2050e0" stroke-width="12" stroke-linecap="round" fill="none"/>
+      <circle cx="121" cy="133" r="2.3" fill="#39ff14"/><circle cx="117" cy="114" r="2.3" fill="#ff1fc8"/><circle cx="113" cy="95" r="2.3" fill="#39ff14"/><circle cx="110" cy="80" r="2" fill="#ff1fc8"/>
+      <ellipse cx="107" cy="64" rx="9" ry="7.5" fill="#2050e0" stroke="#14103a" stroke-width="2"/>
+      <path d="M102 59 L102 64 M107 57 L107 63 M112 59 L112 64" stroke="#14103a" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
   </g>
   <!-- feliz -->
   <g class="cuerpo si-feliz">
@@ -70,6 +79,29 @@ const PERSONAJE = {
   </g>
   <!-- arrastrada -->
   <g class="cuerpo si-arrastrada">
+    <!-- Alas: aparecen y aletean mientras lo mueves con el mouse -->
+    <g class="alas">
+      <g class="ala" style="transform-origin: 92px 106px; transform-box: view-box">
+        <path d="M92 104 C80 70 52 52 34 62 C22 72 30 92 50 98 C64 102 80 103 92 106 Z" fill="#ff1fc8" stroke="#14103a" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M92 108 C74 110 54 118 52 134 C52 146 70 146 80 134 C86 126 90 116 93 110 Z" fill="#2050e0" stroke="#14103a" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M86 102 C74 80 56 68 42 70" fill="none" stroke="#39ff14" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="48" cy="80" r="5" fill="#39ff14" stroke="#14103a" stroke-width="1.5"/>
+        <circle cx="64" cy="90" r="3.5" fill="#ffd400" stroke="#14103a" stroke-width="1.2"/>
+        <circle cx="66" cy="128" r="4.5" fill="#39ff14" stroke="#14103a" stroke-width="1.5"/>
+        <circle cx="78" cy="118" r="2.5" fill="#ff1fc8"/>
+      </g>
+      <g transform="translate(210 0) scale(-1 1)">
+      <g class="ala" style="transform-origin: 92px 106px; transform-box: view-box">
+        <path d="M92 104 C80 70 52 52 34 62 C22 72 30 92 50 98 C64 102 80 103 92 106 Z" fill="#ff1fc8" stroke="#14103a" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M92 108 C74 110 54 118 52 134 C52 146 70 146 80 134 C86 126 90 116 93 110 Z" fill="#2050e0" stroke="#14103a" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M86 102 C74 80 56 68 42 70" fill="none" stroke="#39ff14" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="48" cy="80" r="5" fill="#39ff14" stroke="#14103a" stroke-width="1.5"/>
+        <circle cx="64" cy="90" r="3.5" fill="#ffd400" stroke="#14103a" stroke-width="1.2"/>
+        <circle cx="66" cy="128" r="4.5" fill="#39ff14" stroke="#14103a" stroke-width="1.5"/>
+        <circle cx="78" cy="118" r="2.5" fill="#ff1fc8"/>
+      </g>
+      </g>
+    </g>
     <image class="mueve" href="personaje/caras/cola-arrastrada.png" x="52" y="128" width="22" height="52" style="transform-origin: 63.6% 96.2%"/>
     <!-- Orejas aparte: las agacha de vez en cuando (sólo despierto) -->
     <image class="oreja oreja-izq" href="personaje/caras/oreja-izq-arrastrada.png" x="69" y="3" width="24" height="41" style="transform-origin: 72.9% 82.9%"/>

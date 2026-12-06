@@ -45,6 +45,8 @@ en un editor de imágenes (espejo horizontal) para que miren hacia el centro.
 |---|---|---|
 | Pomodoro | 25 minutos de concentración, con la cuenta en el título de la pestaña. Oreo pone cara concentrada | `index.html?minutos=0.2`, pulso 🍅 y a los 12 segundos me avisa |
 | Notas | Un panel para escribir notas rápidas que se guardan al recargar | Pulso 📝 Notas, escribo algo, recargo la página y sigue ahí |
+| Vida | Cada 25 s, si está tranquilo, a veces se rasca la nariz con una pata o le da sed (saca la lengua jadeando y pide agua) | Espero quieto unos minutos sin tocarlo; `pruebas.html` en verde |
+| Movimientos | Mueve la cola cada 5 s, agacha las orejas cada 8 s, parpadea cada 10 s, da dos vueltas cuando lo toco y le salen alas cuando lo arrastro | Lo toco y lo arrastro |
 | Flotar | Oreo flota encima de las otras ventanas (si el navegador lo permite) | Pulso 🪟 Flotar |
 
 ## Sus pruebas
