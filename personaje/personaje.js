@@ -32,15 +32,44 @@ const PERSONAJE = {
     pomodoroFin: ["¡Lo lograste! Merecemos una pausa.", "¡Bien hecho, John! Estírate un poco.", "Tiempo de descanso. ¿Agua?", "¡Tarea cumplida!"],
   },
 
-  // Caras en alta calidad (personaje/caras/), con verde fluorescente y fucsia intenso. Los 15 stickers originales siguen en personaje/stickers/.
+  // Caras en alta calidad (personaje/caras/), con verde fluorescente y fucsia intenso.
+  // Cada cara tiene su cuerpo (base-*.png) y su cola aparte (cola-*.png), que se mueve.
+  // Los 15 stickers originales siguen en personaje/stickers/.
   dibujo: {
-    imagenes: {
-      normal: "personaje/caras/oreo-normal.png",           // sentado, feliz de frente
-      feliz: "personaje/caras/oreo-feliz.png",             // salta de alegría (cuando lo toco)
-      concentrada: "personaje/caras/oreo-concentrada.png", // tecleando con ceño fruncido (pomodoro)
-      arrastrada: "personaje/caras/oreo-arrastrada.png",   // mirada cansada (cuando lo muevo)
-      dormida: "personaje/caras/oreo-dormida.png",         // acostado durmiendo
-    },
+    svg: `
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Cada cara es una imagen. La cola va aparte (class="mueve") y detrás del cuerpo,
+       para que se mueva sola. -->
+  <!-- normal -->
+  <g class="cuerpo no-feliz no-concentrada no-dormida no-arrastrada">
+    <image class="mueve" href="personaje/caras/cola-normal.png" x="44" y="117" width="28" height="64" style="transform-origin: 71.4% 95.3%"/>
+    <image href="personaje/caras/base-normal.png" x="0" y="0" width="200" height="200"/>
+  </g>
+  <!-- feliz -->
+  <g class="cuerpo si-feliz">
+    <image class="mueve" href="personaje/caras/cola-feliz.png" x="37" y="42" width="40" height="70" style="transform-origin: 57.5% 88.6%"/>
+    <image href="personaje/caras/base-feliz.png" x="0" y="0" width="200" height="200"/>
+  </g>
+  <!-- concentrada -->
+  <g class="cuerpo si-concentrada">
+    <image class="mueve" href="personaje/caras/cola-concentrada.png" x="41" y="94" width="35" height="59" style="transform-origin: 54.3% 88.1%"/>
+    <image href="personaje/caras/base-concentrada.png" x="0" y="0" width="200" height="200"/>
+  </g>
+  <!-- arrastrada -->
+  <g class="cuerpo si-arrastrada">
+    <image class="mueve" href="personaje/caras/cola-arrastrada.png" x="52" y="128" width="22" height="52" style="transform-origin: 63.6% 96.2%"/>
+    <image href="personaje/caras/base-arrastrada.png" x="0" y="0" width="200" height="200"/>
+  </g>
+  <!-- dormida -->
+  <g class="cuerpo si-dormida">
+    <image class="mueve" href="personaje/caras/cola-dormida.png" x="166" y="153" width="30" height="38" style="transform-origin: 3.3% 65.8%"/>
+    <image href="personaje/caras/base-dormida.png" x="0" y="0" width="200" height="200"/>
+  </g>
+  <!-- Ojo y boca invisibles: las caras ya están dibujadas en las imágenes, pero la
+       mascota los necesita para funcionar. -->
+  <rect class="ojo" x="0" y="0" width="1" height="1" fill="none"/>
+  <rect class="boca" x="0" y="0" width="1" height="1" fill="none"/>
+</svg>`,
   },
 };
 

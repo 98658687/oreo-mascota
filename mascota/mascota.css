@@ -77,14 +77,13 @@ body {
 .mascota .mueve {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: mecer 6s ease-in-out infinite;
+  animation: colita 5s ease-in-out infinite;   /* mueve la cola cada 5 segundos */
 }
 
 .mascota.esta-hablando .boca { animation: hablar 0.22s ease-in-out infinite alternate; }
 .mascota.esta-feliz .dibujo { animation: saltito 0.5s ease-out 2; }
 .mascota.esta-dormida .ojo { animation: none; transform: scaleY(0.12); }
 .mascota.esta-dormida .dibujo { animation-duration: 8s; filter: saturate(0.8) brightness(0.95); }
-.mascota.esta-dormida .mueve { animation-duration: 12s; }
 
 /* Expresiones: una parte con class="si-feliz" se ve sólo feliz; con
    class="no-feliz" se esconde mientras está feliz. Igual con dormida,
@@ -255,6 +254,7 @@ body.ventana-flotante .mascota { position: relative; left: auto !important; top:
 @keyframes respirar { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.02, 0.98); } }
 @keyframes hablar { from { transform: scaleY(1); } to { transform: scaleY(1.7); } }
 @keyframes saltito { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-14%) scale(1.02, 0.98); } }
+@keyframes colita { 0%, 24%, 100% { transform: rotate(0); } 4% { transform: rotate(-12deg); } 8% { transform: rotate(12deg); } 12% { transform: rotate(-12deg); } 16% { transform: rotate(12deg); } 20% { transform: rotate(-6deg); } }
 @keyframes mecer { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 @keyframes subir { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-28px); opacity: 0; } }
 
