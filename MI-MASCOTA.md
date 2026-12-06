@@ -4,8 +4,8 @@
 
 ## Quién es
 
-Oreo es un alebrije de mi perro: un perro de todos los colores (azul, amarillo, rojo,
-fucsia y morado) con orejas grandes y paradas. Es alegre, gruñón y cariñoso. Me acompaña
+Oreo es un alebrije de mi perro: un perro de todos los colores (azul, verde
+fluorescente, fucsia intenso, rojo y morado) con orejas grandes y paradas. Es alegre, gruñón y cariñoso. Me acompaña
 cuando trabajo en mi computador: me saluda, me recuerda tomar agua y estirarme, y me
 cuida durante el pomodoro.
 
@@ -20,7 +20,7 @@ Cada cara es una imagen en alta calidad (200 × 200 px, fondo transparente) en
 | Cuando lo toco | `feliz` | `oreo-feliz.png`: salta de alegría (mira un poco a la derecha) |
 | Durante el pomodoro | `concentrada` | `oreo-concentrada.png`: tecleando, ceño fruncido |
 | Cuando lo muevo | `arrastrada` | `oreo-arrastrada.png`: mirada cansada, boca torcida |
-| Cuando duerme | `dormida` | `oreo-dormida.png`: ojos cerrados y zetas |
+| Cuando duerme | `dormida` | `oreo-dormida.png`: acostado de lado, dormido |
 
 Los 15 stickers de la hoja siguen en `personaje/stickers/` (más pequeños).
 

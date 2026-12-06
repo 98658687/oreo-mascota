@@ -32,14 +32,14 @@ const PERSONAJE = {
     pomodoroFin: ["¡Lo lograste! Merecemos una pausa.", "¡Bien hecho, John! Estírate un poco.", "Tiempo de descanso. ¿Agua?", "¡Tarea cumplida!"],
   },
 
-  // Caras en alta calidad (personaje/caras/). Los 15 stickers originales siguen en personaje/stickers/.
+  // Caras en alta calidad (personaje/caras/), con verde fluorescente y fucsia intenso. Los 15 stickers originales siguen en personaje/stickers/.
   dibujo: {
     imagenes: {
       normal: "personaje/caras/oreo-normal.png",           // sentado, feliz de frente
       feliz: "personaje/caras/oreo-feliz.png",             // salta de alegría (cuando lo toco)
       concentrada: "personaje/caras/oreo-concentrada.png", // tecleando con ceño fruncido (pomodoro)
       arrastrada: "personaje/caras/oreo-arrastrada.png",   // mirada cansada (cuando lo muevo)
-      dormida: "personaje/caras/oreo-dormida.png",         // ojos cerrados y zetas
+      dormida: "personaje/caras/oreo-dormida.png",         // acostado durmiendo
     },
   },
 };
